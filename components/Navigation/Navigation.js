@@ -1,15 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import styles from './Navigation.module.css'
 
 const links = [
   { href: '/',          label: 'Accueil'    },
-  { href: '/projets',   label: 'Projets'    },   // 👈 dossier app/projets
-  { href: '/formation', label: 'Formations' },   // 👈 dossier app/formation
-  { href: '/a-propos',  label: 'À propos'   },   // 👈 dossier app/a-propos
+  { href: '/projets',   label: 'Projets'    },
+  { href: '/formation', label: 'Formations' },
+  { href: '/a-propos',  label: 'À propos'   },
   { href: '/contact',   label: 'Contact'    },
 ]
 
@@ -20,6 +20,20 @@ export default function Navigation() {
   const toggleMenu = () => setIsOpen((prev) => !prev)
   const closeMenu  = () => setIsOpen(false)
 
+  // 1) Bloque le scroll du body quand le menu est ouvert
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isOpen])
+
+  // 2) Ferme le menu automatiquement quand la route change
+  //    → filet de sécurité si un lien n'appelle pas closeMenu
+  useEffect(() => {
+    closeMenu()
+  }, [pathname])
+
   return (
     <nav className={styles.nav}>
       <div className={styles.container}>
@@ -27,7 +41,6 @@ export default function Navigation() {
           Mon Portfolio
         </Link>
 
-        {/* Bouton burger (visible uniquement en mobile) */}
         <button
           className={styles.burger}
           onClick={toggleMenu}
@@ -39,7 +52,6 @@ export default function Navigation() {
           <span className={isOpen ? styles.burgerOpen : ''}></span>
         </button>
 
-        {/* Menu (ul → li pour respecter la sémantique du CSS fourni) */}
         <ul className={`${styles.menu} ${isOpen ? styles.menuOpen : ''}`}>
           {links.map((link) => {
             const isActive =
