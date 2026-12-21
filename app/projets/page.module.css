@@ -10,6 +10,11 @@
   padding: 2rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* Nouveaux styles pour le lien */
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  display: block;
 }
 
 .card:hover {
@@ -41,4 +46,11 @@
   border-radius: 20px;
   font-size: 0.875rem;
   color: #555;
+}
+
+.viewMore {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #667eea;
+  font-weight: 600;
 }

@@ -1,5 +1,7 @@
+import Link from 'next/link'
 import styles from './page.module.css'
 import Tag from '@/components/Tag/Tag'
+import { projectList } from './data'
 
 export default function Projects() {
   return (
@@ -8,37 +10,24 @@ export default function Projects() {
       <p className="description">
         Découvrez les projets sur lesquels j&apos;ai travaillé
       </p>
-      
+
       <div className={styles.grid}>
-        <div className={styles.card}>
-          <h2>Portfolio Personnel</h2>
-          <p>Site web moderne construit avec Next.js</p>
-          <div className={styles.tags}>
-            <Tag>Next.js</Tag>
-            <Tag>React</Tag>
-            <Tag>CSS Modules</Tag>
-          </div>
-        </div>
-
-        <div className={styles.card}>
-          <h2>App E-commerce</h2>
-          <p>Application de vente en ligne avec panier</p>
-          <div className={styles.tags}>
-            <Tag>React</Tag>
-            <Tag>Node.js</Tag>
-            <Tag>MongoDB</Tag>
-          </div>
-        </div>
-
-        <div className={styles.card}>
-          <h2>Blog Technique</h2>
-          <p>Blog personnel sur le développement web</p>
-          <div className={styles.tags}>
-            <Tag>Next.js</Tag>
-            <Tag>Markdown</Tag>
-            <Tag>SEO</Tag>
-          </div>
-        </div>
+        {projectList.map((project) => (
+          <Link
+            key={project.slug}
+            href={`/projets/${project.slug}`}
+            className={styles.card}
+          >
+            <h2>{project.title}</h2>
+            <p>{project.summary}</p>
+            <div className={styles.tags}>
+              {project.technologies.map((tech) => (
+                <Tag key={tech}>{tech}</Tag>
+              ))}
+            </div>
+            <span className={styles.viewMore}>Voir plus →</span>
+          </Link>
+        ))}
       </div>
     </div>
   )
