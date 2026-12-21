@@ -1,5 +1,6 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { Geist, Geist_Mono } from "next/font/google"
+import "./globals.css"
+import Navigation from "@/components/Navigation/Navigation"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr">
       <body>
+        <Navigation />
         <main>{children}</main>
       </body>
     </html>
