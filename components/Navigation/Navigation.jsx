@@ -7,6 +7,7 @@ import styles from './Navigation.module.css'
 const links = [
   { href: '/',         label: 'Accueil'   },
   { href: '/projets',  label: 'Projets'   },   // 👈 dossier app/projets
+  { href: '/formation', label: 'Formations'  },   // 👈 dossier app/formation
   { href: '/a-propos', label: 'À propos'  },   // 👈 dossier app/a-propos
   { href: '/contact',  label: 'Contact'   },
 ]
