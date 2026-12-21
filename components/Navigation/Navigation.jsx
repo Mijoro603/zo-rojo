@@ -1,38 +1,66 @@
 'use client'
 
+import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import styles from './Navigation.module.css'
 
 const links = [
-  { href: '/',         label: 'Accueil'   },
-  { href: '/projets',  label: 'Projets'   },   // 👈 dossier app/projets
-  { href: '/formation', label: 'Formations'  },   // 👈 dossier app/formation
-  { href: '/a-propos', label: 'À propos'  },   // 👈 dossier app/a-propos
-  { href: '/contact',  label: 'Contact'   },
+  { href: '/',          label: 'Accueil'    },
+  { href: '/projets',   label: 'Projets'    },   // 👈 dossier app/projets
+  { href: '/formation', label: 'Formations' },   // 👈 dossier app/formation
+  { href: '/a-propos',  label: 'À propos'   },   // 👈 dossier app/a-propos
+  { href: '/contact',   label: 'Contact'    },
 ]
 
 export default function Navigation() {
+  const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
+
+  const toggleMenu = () => setIsOpen((prev) => !prev)
+  const closeMenu  = () => setIsOpen(false)
 
   return (
     <nav className={styles.nav}>
-      {links.map((link) => {
-        const isActive =
-          link.href === '/'
-            ? pathname === '/'
-            : pathname.startsWith(link.href)
+      <div className={styles.container}>
+        <Link href="/" className={styles.logo} onClick={closeMenu}>
+          Mon Portfolio
+        </Link>
 
-        return (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={isActive ? `${styles.link} ${styles.active}` : styles.link}
-          >
-            {link.label}
-          </Link>
-        )
-      })}
+        {/* Bouton burger (visible uniquement en mobile) */}
+        <button
+          className={styles.burger}
+          onClick={toggleMenu}
+          aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={isOpen}
+        >
+          <span className={isOpen ? styles.burgerOpen : ''}></span>
+          <span className={isOpen ? styles.burgerOpen : ''}></span>
+          <span className={isOpen ? styles.burgerOpen : ''}></span>
+        </button>
+
+        {/* Menu (ul → li pour respecter la sémantique du CSS fourni) */}
+        <ul className={`${styles.menu} ${isOpen ? styles.menuOpen : ''}`}>
+          {links.map((link) => {
+            const isActive =
+              link.href === '/'
+                ? pathname === '/'
+                : pathname.startsWith(link.href)
+
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={closeMenu}
+                  className={isActive ? `${styles.link} ${styles.active}` : styles.link}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
     </nav>
   )
 }
