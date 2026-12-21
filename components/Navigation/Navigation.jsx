@@ -1,37 +1,37 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import styles from './Navigation.module.css'
 
+const links = [
+  { href: '/',         label: 'Accueil'   },
+  { href: '/projets',  label: 'Projets'   },   // 👈 dossier app/projets
+  { href: '/a-propos', label: 'À propos'  },   // 👈 dossier app/a-propos
+  { href: '/contact',  label: 'Contact'   },
+]
+
 export default function Navigation() {
+  const pathname = usePathname()
+
   return (
     <nav className={styles.nav}>
-      <div className="container">
-        <Link href="/" className={styles.logo}>
-          Mon Portfolio
-        </Link>
+      {links.map((link) => {
+        const isActive =
+          link.href === '/'
+            ? pathname === '/'
+            : pathname.startsWith(link.href)
 
-        <ul className={styles.menu}>
-          <li>
-            <Link href="/" className={styles.link}>
-              Accueil
-            </Link>
-          </li>
-          <li>
-            <Link href="/projets" className={styles.link}>
-              Projets
-            </Link>
-          </li>
-          <li>
-            <Link href="/a-propos" className={styles.link}>
-              À propos
-            </Link>
-          </li>
-          <li>
-            <Link href="/contact" className={styles.link}>
-              Contact
-            </Link>
-          </li>
-        </ul>
-      </div>
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={isActive ? `${styles.link} ${styles.active}` : styles.link}
+          >
+            {link.label}
+          </Link>
+        )
+      })}
     </nav>
   )
 }
