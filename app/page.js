@@ -1,3 +1,4 @@
+import Link from 'next/link'          // 👈 ajoute l'import
 import styles from "./page.module.css"
 import Tag from "../components/Tag/Tag"
 
@@ -24,12 +25,12 @@ export default function Home() {
           avec React, Next.js et Node.js.
         </p>
         <div className={styles.heroButtons}>
-          <a href="#projects" className={`${styles.btn} ${styles.btnPrimary}`}>
+          <Link href="/projets" className={`${styles.btn} ${styles.btnPrimary}`}>
             Voir mes projets
-          </a>
-          <a href="#contact" className={`${styles.btn} ${styles.btnSecondary}`}>
+          </Link>
+          <Link href="/contact" className={`${styles.btn} ${styles.btnSecondary}`}>
             Me contacter
-          </a>
+          </Link>
         </div>
 
          <div className={styles.tagsContainer}>
