@@ -54,3 +54,7 @@
   color: #667eea;
   font-weight: 600;
 }
+
+.cardWrapper {
+  position: relative;   /* pour positionner le bouton favori en absolu */
+}
