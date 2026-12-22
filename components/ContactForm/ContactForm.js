@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import styles from './ContactForm.module.css'
+import { sendContactMessage } from '@/app/contact/actions'   // 🆕
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -9,7 +10,7 @@ export default function ContactForm() {
     email: '',
     message: '',
   })
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState('')  // '' | 'sending' | 'success' | 'error'
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -19,18 +20,27 @@ export default function ContactForm() {
     }))
   }
 
-  const handleSubmit = (e) => {
+  // 🆕 async : on attend la Server Action
+  const handleSubmit = async (e) => {
     e.preventDefault()
-
-    // Simulation d'envoi (dans un vrai projet : appel API / Server Action)
     setStatus('sending')
 
-    setTimeout(() => {
-      console.log('Formulaire envoyé :', formData)
+    // On construit un FormData à partir des valeurs contrôlées
+    const fd = new FormData()
+    fd.append('name', formData.name)
+    fd.append('email', formData.email)
+    fd.append('message', formData.message)
+
+    // Appel de la Server Action (POST côté serveur, transparent pour nous)
+    const result = await sendContactMessage(fd)
+
+    if (result.success) {
       setStatus('success')
       setFormData({ name: '', email: '', message: '' })
       setTimeout(() => setStatus(''), 5000)
-    }, 1500)
+    } else {
+      setStatus('error')
+    }
   }
 
   return (
@@ -38,6 +48,12 @@ export default function ContactForm() {
       {status === 'success' && (
         <div className={styles.successMessage}>
           ✅ Message envoyé avec succès ! Je vous répondrai bientôt.
+        </div>
+      )}
+
+      {status === 'error' && (
+        <div className={styles.errorMessage}>
+          ❌ Une erreur est survenue. Merci de réessayer.
         </div>
       )}
 
@@ -50,6 +66,7 @@ export default function ContactForm() {
           value={formData.name}
           onChange={handleChange}
           required
+          disabled={status === 'sending'}
         />
       </div>
 
@@ -62,6 +79,7 @@ export default function ContactForm() {
           value={formData.email}
           onChange={handleChange}
           required
+          disabled={status === 'sending'}
         />
       </div>
 
@@ -74,6 +92,7 @@ export default function ContactForm() {
           value={formData.message}
           onChange={handleChange}
           required
+          disabled={status === 'sending'}
         ></textarea>
       </div>
 
