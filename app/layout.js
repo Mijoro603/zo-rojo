@@ -1,17 +1,20 @@
-import { Geist, Geist_Mono } from "next/font/google"
-import "./globals.css"
-import Navigation from "@/components/Navigation/Navigation"
-import Footer from "@/components/Footer/Footer"
+import { Inter, Poppins } from 'next/font/google'
+import './globals.css'
+import Navigation from '@/components/Navigation/Navigation'
+import Footer from '@/components/Footer/Footer'
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+})
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const poppins = Poppins({
+  weight: ['400', '600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-poppins',
+})
 
 export const metadata = {
   title: {
@@ -23,8 +26,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
-      <body>
+    <html lang="fr" className={`${inter.variable} ${poppins.variable}`}>
+      <body className={inter.className}>
         <Navigation />
         <main>{children}</main>
         <Footer />
