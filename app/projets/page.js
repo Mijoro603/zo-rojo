@@ -1,39 +1,41 @@
 import Link from 'next/link'
 import styles from './page.module.css'
+import projectsData from '@/data/projects.json'
 import Tag from '@/components/Tag/Tag'
-import FavoriteButton from './FavoriteButton'   // 🆕 Client
-import ToggleDetails from './ToggleDetails'
-import ProjectDetails from './ProjectDetails'
-import { projectList } from './data'
 
 export default function Projects() {
   return (
-    <div className="container">
-      <h1 className="title">Mes Projets</h1>
-      <p className="description">
+    <div className={styles.container}>
+      <h1 className={styles.title}>Mes Projets</h1>
+      <p className={styles.description}>
         Découvrez les projets sur lesquels j&apos;ai travaillé
       </p>
 
       <div className={styles.grid}>
-        {projectList.map((project) => (
-          <div key={project.slug} className={styles.cardWrapper}>
-            <FavoriteButton projectSlug={project.slug} />   {/* 🆕 */}
-            <Link href={`/projets/${project.slug}`} className={styles.card}>
+        {projectsData.map((project) => (
+          <Link
+            href={`/projets/${project.slug}`}
+            key={project.id}
+            className={styles.card}
+          >
+            <div className={styles.imageWrapper}>
+              <img
+                src={project.image}
+                alt={project.title}
+                className={styles.image}
+              />
+            </div>
+            <div className={styles.content}>
               <h2>{project.title}</h2>
-              <p>{project.summary}</p>
+              <p>{project.shortDescription}</p>
               <div className={styles.tags}>
-                {project.technologies.map((tech) => (
-                  <Tag key={tech}>{tech}</Tag>
+                {project.tags.map((tech, index) => (
+                  <Tag key={index}>{tech}</Tag>
                 ))}
               </div>
-              <span className={styles.viewMore}>Voir plus →</span>
-            </Link>
-
-            {/* 🆕 Client parent + Server child via children */}
-            <ToggleDetails>
-              <ProjectDetails slug={project.slug} />
-            </ToggleDetails>
-          </div>
+              <span className={styles.viewMore}>Voir le projet →</span>
+            </div>
+          </Link>
         ))}
       </div>
     </div>
