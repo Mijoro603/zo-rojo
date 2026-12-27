@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "slug": "integrateur-web",
+    "title": "Intégrateur Web",
+    "shortDescription": "Formation en Intégration Web",
+    "longDescription": "Formation en Intégration Web. Apprenez à créer des sites web responsive et accessibles, en maîtrisant HTML, CSS et les bonnes pratiques d'accessibilité.",
+    "image": "https://placehold.co/800x500/png",
+    "tags": ["Bac +2", "9 mois"],
+    "featured": true
+  },
+  {
+    "id": 2,
+    "slug": "testeur-logiciel",
+    "title": "Testeur Logiciel",
+    "shortDescription": "Formation en Test Logiciel",
+    "longDescription": "Formation en Test Logiciel. Assurez la qualité des applications avant leur mise en production, en apprenant les techniques de tests manuels et automatisés.",
+    "image": "https://placehold.co/800x500/png",
+    "tags": ["Bac +2", "9 mois"],
+    "featured": true
+  },
+  {
+    "id": 3,
+    "slug": "developpeur-low-code",
+    "title": "Développeur Low-Code",
+    "shortDescription": "Formation en Développement Low-Code",
+    "longDescription": "Formation en Développement Low-Code. Créez des applications rapidement sans coder (ou presque), en utilisant les plateformes no-code/low-code les plus demandées.",
+    "image": "https://placehold.co/800x500/png",
+    "tags": ["Bac +2", "6 mois"],
+    "featured": false
+  }
+]
