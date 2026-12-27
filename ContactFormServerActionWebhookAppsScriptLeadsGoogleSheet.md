@@ -1067,6 +1067,1904 @@ Mais pour l'instant, la structure est propre et fonctionnelle. Bien joué ! 🚀
 
 ---
 
+# Ce qui a été oublié : les métadonnées (title + description)
+
+Tu as raison, la centralisation est complète. En revanche, **il manque un élément important** : chaque page a actuellement le **même titre** ("Portfolio de Zo Rojo" défini dans `app/layout.js`) et la **même description**. Aucune page ne surcharge les métadonnées, et les pages de détail ne génèrent pas leur titre dynamique.
+
+C'est exactement ce que tu veux ajouter. Voici le plan complet.
+
+---
+
+## 🎯 Approche recommandée : `title.template` dans le layout
+
+Plutôt que de répéter `" | Portfolio de Zo Rojo"` dans chaque page, on le met **une seule fois** dans le layout racine. Chaque page définit juste son titre court.
+
+### Étape 1 — Mettre à jour `app/layout.js`
+
+📄 **`app/layout.js`** *(modifie uniquement le bloc `metadata`)*
+
+```js
+export const metadata = {
+  title: {
+    default: 'Portfolio de Zo Rojo',
+    template: '%s | Portfolio de Zo Rojo',
+  },
+  description: 'Développeur web passionné par React et Next.js',
+}
+```
+
+**Comment ça marche** :
+- Une page qui définit `title: 'Mes Projets'` → devient `'Mes Projets | Portfolio de Zo Rojo'`
+- Une page qui ne définit rien → utilise `'Portfolio de Zo Rojo'` (le `default`)
+- Le `template` s'applique à toutes les **sous-pages** (pas à la page qui définit le layout)
+
+---
+
+## 📄 Étape 2 — Metadata des pages statiques
+
+### `app/page.js` (accueil)
+
+```js
+export const metadata = {
+  title: {
+    absolute: 'Portfolio de Zo Rojo | Développeur Web Full-Stack',
+  },
+  description:
+    'Découvrez le portfolio de Zo Rojo, développeur web spécialisé en React, Next.js et Node.js.',
+}
+```
+
+> 💡 `absolute` empêche le `template` de s'appliquer — la page d'accueil garde son titre complet.
+
+### `app/projets/page.js`
+
+```js
+import Link from 'next/link'
+import styles from './page.module.css'
+import projectsData from '@/data/projects.json'
+import Tag from '@/components/Tag/Tag'
+
+export const metadata = {
+  title: 'Mes Projets',
+  description:
+    'Découvrez les projets sur lesquels j\'ai travaillé : applications web, API, outils.',
+}
+
+export default function Projects() {
+  // ... code inchangé
+}
+```
+
+### `app/formation/page.js`
+
+```js
+import Link from 'next/link'
+import styles from './page.module.css'
+import formationsData from '@/data/formations.json'
+
+export const metadata = {
+  title: 'Mes Formations',
+  description:
+    'Découvrez les parcours diplômants d\'OpenClassrooms que j\'ai suivis.',
+}
+
+export default function Formations() {
+  // ... code inchangé
+}
+```
+
+### `app/a-propos/page.js`
+
+```js
+import styles from './page.module.css'
+
+export const metadata = {
+  title: 'À propos',
+  description:
+    'Développeur web passionné, spécialisé dans l\'écosystème React et Next.js.',
+}
+
+export default function About() {
+  // ... code inchangé
+}
+```
+
+### `app/contact/page.js`
+
+```js
+import styles from './page.module.css'
+import ContactForm from '@/components/ContactForm/ContactForm'
+
+export const metadata = {
+  title: 'Contact',
+  description:
+    'Une question ? Un projet ? N\'hésitez pas à me contacter via le formulaire.',
+}
+
+export default function Contact() {
+  // ... code inchangé
+}
+```
+
+---
+
+## 📄 Étape 3 — Metadata **dynamique** des pages `[slug]`
+
+Pour les pages dynamiques, on ne peut pas utiliser `export const metadata` (car la valeur dépend du slug). On utilise à la place **`generateMetadata()`**.
+
+### `app/projets/[slug]/page.js`
+
+```js
+import { notFound } from 'next/navigation'
+import styles from './page.module.css'
+import projectsData from '@/data/projects.json'
+
+export function generateStaticParams() {
+  return projectsData.map((project) => ({
+    slug: project.slug,
+  }))
+}
+
+// 🆕 Génère les metadata à partir du projet trouvé
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const project = projectsData.find((p) => p.slug === slug)
+
+  if (!project) {
+    return {
+      title: 'Projet non trouvé',
+      description: 'Ce projet n\'existe pas ou a été supprimé.',
+    }
+  }
+
+  return {
+    title: project.title,
+    description: project.shortDescription,
+    openGraph: {
+      title: project.title,
+      description: project.shortDescription,
+      images: [project.image],
+    },
+  }
+}
+
+export default async function ProjectDetail({ params }) {
+  const { slug } = await params
+  const project = projectsData.find((p) => p.slug === slug)
+
+  if (!project) notFound()
+
+  return (
+    // ... code inchangé
+  )
+}
+```
+
+### `app/formation/[slug]/page.js`
+
+```js
+import { notFound } from 'next/navigation'
+import styles from './page.module.css'
+import formationsData from '@/data/formations.json'
+
+export function generateStaticParams() {
+  return formationsData.map((formation) => ({
+    slug: formation.slug,
+  }))
+}
+
+// 🆕 Génère les metadata à partir de la formation trouvée
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const formation = formationsData.find((f) => f.slug === slug)
+
+  if (!formation) {
+    return {
+      title: 'Formation non trouvée',
+      description: 'Cette formation n\'existe pas ou a été supprimée.',
+    }
+  }
+
+  return {
+    title: formation.title,
+    description: formation.shortDescription,
+    openGraph: {
+      title: formation.title,
+      description: formation.shortDescription,
+      images: [formation.image],
+    },
+  }
+}
+
+export default async function FormationDetail({ params }) {
+  const { slug } = await params
+  const formation = formationsData.find((f) => f.slug === slug)
+
+  if (!formation) notFound()
+
+  return (
+    // ... code inchangé
+  )
+}
+```
+
+> 💡 **`shortDescription`** est parfait pour le meta `description` : c'est un texte court (~150-160 caractères), exactement la longueur recommandée par Google.
+
+---
+
+## 🧪 Étape 4 — Vérifier dans le navigateur
+
+```bash
+npm run dev
+```
+
+Puis **clic droit → Afficher le code source** (ou Ctrl+U) sur chaque page. Vérifie la balise `<title>` et `<meta name="description">` :
+
+| URL | `<title>` attendu |
+|---|---|
+| `/` | `Portfolio de Zo Rojo \| Développeur Web Full-Stack` |
+| `/projets` | `Mes Projets \| Portfolio de Zo Rojo` |
+| `/projets/taskflow-app` | `TaskFlow - Gestionnaire de tâches \| Portfolio de Zo Rojo` |
+| `/formation` | `Mes Formations \| Portfolio de Zo Rojo` |
+| `/formation/integrateur-web` | `Intégrateur Web \| Portfolio de Zo Rojo` |
+| `/a-propos` | `À propos \| Portfolio de Zo Rojo` |
+| `/contact` | `Contact \| Portfolio de Zo Rojo` |
+
+Et la `<meta name="description">` :
+
+| URL | Description attendue |
+|---|---|
+| `/projets/taskflow-app` | `Application de gestion de tâches avec système de priorités` (le `shortDescription` du JSON) |
+| `/formation/integrateur-web` | `Formation en Intégration Web` (le `shortDescription` du JSON) |
+
+Après `npm run build`, tu peux aussi vérifier que les `<title>` et `<meta>` sont bien dans le HTML généré statiquement — donc **crawlables par Google sans JavaScript**. 🎯
+
+---
+
+## 🎁 Bonus — Section « Projets featured » sur l'accueil
+
+L'exercice mentionne aussi (dans la partie « À vous de jouer ») :
+
+> *« ajoutant une section Projets qui affichera les projets mis en avant »*
+
+On a le champ `featured: true` dans `data/projects.json` justement pour ça. Voici l'ajout sur `app/page.js` :
+
+```js
+import Link from 'next/link'
+import styles from "./page.module.css"
+import Tag from "../components/Tag/Tag"
+import projectsData from '@/data/projects.json'
+
+const technologies = [
+  "React",
+  "Next.js",
+  "Node.js",
+  "TypeScript",
+  "Tailwind CSS",
+]
+
+export const metadata = {
+  title: {
+    absolute: 'Portfolio de Zo Rojo | Développeur Web Full-Stack',
+  },
+  description:
+    'Découvrez le portfolio de Zo Rojo, développeur web spécialisé en React, Next.js et Node.js.',
+}
+
+export default function Home() {
+  const featuredProjects = projectsData.filter((p) => p.featured)
+
+  return (
+    <>
+      <div className={styles.hero}>
+        {/* ... code existant inchangé ... */}
+      </div>
+
+      <section className="container">
+        <h2 className={styles.sectionTitle}>Projets mis en avant</h2>
+        <div className={styles.featuredGrid}>
+          {featuredProjects.map((project) => (
+            <Link
+              key={project.id}
+              href={`/projets/${project.slug}`}
+              className={styles.featuredCard}
+            >
+              <div className={styles.featuredImageWrapper}>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className={styles.featuredImage}
+                />
+              </div>
+              <h3>{project.title}</h3>
+              <p>{project.shortDescription}</p>
+              <div className={styles.featuredTags}>
+                {project.tags.map((tag) => (
+                  <Tag key={tag}>{tag}</Tag>
+                ))}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
+  )
+}
+```
+
+Et les styles associés dans **`app/page.module.css`** :
+
+```css
+.sectionTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #364AB0;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.featuredCard {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.featuredCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.featuredImageWrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  background: #f0f0f0;
+}
+
+.featuredImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.featuredCard h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #364AB0;
+}
+
+.featuredCard p {
+  color: #666;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.featuredTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+```
+
+> ⚠️ La section n'est **pas** demandée explicitement dans la consigne (« À vous de jouer ») — c'est un bonus facultatif. Mais c'est une bonne démonstration de ce que permet la centralisation : le champ `featured` du JSON devient utile.
+
+---
+
+## 📝 Commits — 2 commits atomiques
+
+### Commit 1 — Métadonnées de toutes les pages
+
+```bash
+git add app/layout.js app/page.js app/projets/page.js app/projets/[slug]/page.js \
+        app/formation/page.js app/formation/[slug]/page.js \
+        app/a-propos/page.js app/contact/page.js
+git commit -F- <<'EOF'
+feat(seo): ajoute les métadonnées par page (title + description)
+
+Chaque page définit désormais son propre titre et sa description
+pour le SEO, via `metadata` (pages statiques) ou `generateMetadata`
+(pages dynamiques).
+
+- `app/layout.js` :
+  - `title.default` = titre par défaut
+  - `title.template = '%s | Portfolio de Zo Rojo'` pour que chaque
+    page puisse définir juste son titre court
+  - description globale en fallback
+- Pages statiques (`page.js`, `projets/page.js`, `formation/page.js`,
+  `a-propos/page.js`, `contact/page.js`) :
+  - `export const metadata = { title, description }`
+  - la home utilise `title.absolute` pour ne pas subir le template
+- Pages dynamiques (`projets/[slug]`, `formation/[slug]`) :
+  - `generateMetadata({ params })` qui renvoie le titre du projet
+    ou de la formation, et le `shortDescription` comme meta
+    description
+  - ajout de balises `openGraph` (title, description, image) pour
+    un partage correct sur les réseaux sociaux
+  - fallback si le slug n'existe pas (title « non trouvé »)
+EOF
+```
+
+### Commit 2 — Section « Projets featured » sur l'accueil (optionnel)
+
+```bash
+git add app/page.js app/page.module.css
+git commit -F- <<'EOF'
+feat(home): ajoute une section « Projets mis en avant »
+
+Utilise le champ `featured` de `data/projects.json` pour afficher
+les projets marqués comme tel sur la page d'accueil.
+
+- `app/page.js` :
+  - filtre `projectsData.filter(p => p.featured)`
+  - nouvelle `<section>` avec grille de cartes cliquables
+  - chaque carte affiche image, titre, shortDescription, tags
+- `app/page.module.css` :
+  - styles `.sectionTitle`, `.featuredGrid`, `.featuredCard`,
+    `.featuredImageWrapper`, `.featuredImage`, `.featuredTags`
+  - responsive via `auto-fit, minmax(300px, 1fr)`
+EOF
+```
+
+---
+
+## ✅ Récapitulatif — ce qui était fait vs ce qui manquait
+
+| Élément | Statut |
+|---|---|
+| `data/formations.json` créé | ✅ déjà fait |
+| `app/formation/page.js` → JSON | ✅ déjà fait |
+| `app/formation/[slug]/page.js` → JSON | ✅ déjà fait |
+| Bug `notFound()` corrigé | ✅ déjà fait |
+| CSS image formations | ✅ déjà fait |
+| `generateStaticParams()` formations | ✅ déjà fait |
+| **Metadata par page (title + description)** | 🆕 à ajouter |
+| **`generateMetadata()` sur les `[slug]`** | 🆕 à ajouter |
+| **`title.template` dans le layout** | 🆕 à ajouter |
+| **`openGraph` sur les pages dynamiques** | 🆕 (bonus) |
+| Section « Projets featured » sur l'accueil | 🆕 (bonus, « À vous de jouer ») |
+
+---
+
+## 🎯 Résultat final
+
+Après ces ajouts :
+
+1. **Chaque page** a un titre unique et une description pertinente → **SEO optimal**
+2. **Les pages de détail** affichent le titre du projet/formation + le `shortDescription` du JSON
+3. **Le partage sur les réseaux sociaux** (Facebook, WhatsApp, LinkedIn) affiche un titre et une image corrects grâce à `openGraph`
+4. **Le build statique** contient bien les balises `<title>` et `<meta>` dans le HTML pré-rendu (crawlables par Google)
+
+Tout est prêt pour passer au chapitre suivant. 🚀
+
+---
+
+---
+
+# L'erreur n'a rien à voir avec les améliorations futures
+
+L'erreur est **beaucoup plus simple** : dans `app/page.js`, tu utilises `projectsData` mais **tu n'as pas ajouté l'import**. C'est juste un oubli lors du copier-coller du code bonus.
+
+```js
+// ❌ Il manque cette ligne
+import projectsData from '@/data/projects.json'
+```
+
+Mais comme tu veux quand même faire les améliorations (Card réutilisable + `lib/data.js`), autant **tout faire d'un coup** et bien structurer. Ça va d'ailleurs rendre l'import beaucoup plus propre.
+
+---
+
+## 🎯 Plan des 3 étapes
+
+1. **Créer `lib/data.js`** — centralise tous les accès aux données (projets + formations)
+2. **Créer `ProjectCard` + `FormationCard`** — évite la duplication de code entre les pages liste
+3. **Refactorer** `app/page.js`, `app/projets/page.js`, `app/formation/page.js` (et les `[slug]` en bonus) pour utiliser ces 3 nouveaux outils
+
+---
+
+## 📄 Étape 1 — `lib/data.js`
+
+📄 **`lib/data.js`** *(nouveau fichier, à la racine du projet)*
+
+```js
+import projectsData from '@/data/projects.json'
+import formationsData from '@/data/formations.json'
+
+// ═══════════════ PROJETS ═══════════════
+
+export function getProjects() {
+  return projectsData
+}
+
+export function getProjectBySlug(slug) {
+  return projectsData.find((p) => p.slug === slug)
+}
+
+export function getFeaturedProjects() {
+  return projectsData.filter((p) => p.featured)
+}
+
+// ═══════════════ FORMATIONS ═══════════════
+
+export function getFormations() {
+  return formationsData
+}
+
+export function getFormationBySlug(slug) {
+  return formationsData.find((f) => f.slug === slug)
+}
+
+export function getFeaturedFormations() {
+  return formationsData.filter((f) => f.featured)
+}
+```
+
+### Avantages
+
+| Avant | Après |
+|---|---|
+| Chaque page importe le JSON et refait `find()` / `filter()` | Une fonction nommée, lisible |
+| Changer la source (JSON → API, DB) demande de modifier 4 fichiers | Un seul fichier `lib/data.js` à modifier |
+| Logique de filtrage dupliquée | Centralisée et testable |
+
+> ⚠️ **Important — Server uniquement** : ces fonctions sont **synchrones** et importent des JSON. Elles sont destinées à être appelées depuis des **Server Components** (ce qui est le cas partout dans ton projet). Si un jour tu veux les appeler depuis un Client Component, il faudra passer par une API ou une Server Action.
+
+---
+
+## 📄 Étape 2 — Créer `ProjectCard`
+
+📄 **`components/ProjectCard/ProjectCard.jsx`** *(nouveau)*
+
+```jsx
+import Link from 'next/link'
+import styles from './ProjectCard.module.css'
+import Tag from '@/components/Tag/Tag'
+
+export default function ProjectCard({ project }) {
+  return (
+    <Link href={`/projets/${project.slug}`} className={styles.card}>
+      <div className={styles.imageWrapper}>
+        <img
+          src={project.image}
+          alt={project.title}
+          className={styles.image}
+        />
+      </div>
+      <div className={styles.content}>
+        <h2>{project.title}</h2>
+        <p>{project.shortDescription}</p>
+        <div className={styles.tags}>
+          {project.tags.map((tech) => (
+            <Tag key={tech}>{tech}</Tag>
+          ))}
+        </div>
+        <span className={styles.viewMore}>Voir le projet →</span>
+      </div>
+    </Link>
+  )
+}
+```
+
+📄 **`components/ProjectCard/ProjectCard.module.css`** *(nouveau)*
+
+```css
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.imageWrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #364AB0;
+}
+
+.card p {
+  color: #666;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.viewMore {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: #364AB0;
+  font-weight: 600;
+}
+```
+
+### 🎯 Server ou Client ?
+
+**Server Component** ✅ — aucune interactivité :
+- `<Link>` fonctionne en Server
+- `map()` = JS standard
+- Pas de `useState`, pas d'`onClick`, pas de `useEffect`
+- Pas de `'use client'` en haut
+
+C'est exactement l'application de la **règle 1** : inutile de marquer client ce qui ne l'est pas.
+
+---
+
+## 📄 Étape 3 — Créer `FormationCard`
+
+📄 **`components/FormationCard/FormationCard.jsx`** *(nouveau)*
+
+```jsx
+import Link from 'next/link'
+import styles from './FormationCard.module.css'
+
+export default function FormationCard({ formation }) {
+  return (
+    <Link href={`/formation/${formation.slug}`} className={styles.card}>
+      <div className={styles.imageWrapper}>
+        <img
+          src={formation.image}
+          alt={formation.title}
+          className={styles.image}
+        />
+      </div>
+      <div className={styles.content}>
+        <h2>{formation.title}</h2>
+        <p>{formation.shortDescription}</p>
+        <div className={styles.tags}>
+          {formation.tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+        <span className={styles.viewMore}>Voir la formation →</span>
+      </div>
+    </Link>
+  )
+}
+```
+
+📄 **`components/FormationCard/FormationCard.module.css`** *(nouveau — mêmes styles que ProjectCard)*
+
+```css
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.imageWrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #364AB0;
+}
+
+.card p {
+  color: #666;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tags span {
+  background: #f0f0f0;
+  padding: 0.375rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.viewMore {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: #364AB0;
+  font-weight: 600;
+}
+```
+
+> 💡 Deux différences mineures entre les deux cartes : FormationCard utilise `<span>{tag}</span>` (tags inline) au lieu de `<Tag>` (composant), parce que les tags de formation sont « Bac +2 », « 9 mois » — plus proches de badges que de technologies. Si tu veux uniformiser, remplace par `<Tag>` dans FormationCard et supprime `.tags span` du CSS.
+
+---
+
+## 📄 Étape 4 — Refactorer `app/page.js` (corrige l'erreur + utilise `lib/data`)
+
+📄 **`app/page.js`** *(version complète)*
+
+```jsx
+import Link from 'next/link'
+import styles from "./page.module.css"
+import Tag from "../components/Tag/Tag"
+import ProjectCard from '@/components/ProjectCard/ProjectCard'
+import { getFeaturedProjects } from '@/lib/data'
+
+const technologies = [
+  "React",
+  "Next.js",
+  "Node.js",
+  "TypeScript",
+  "Tailwind CSS",
+]
+
+export const metadata = {
+  title: {
+    absolute: 'Portfolio de Zo Rojo | Développeur Web Full-Stack',
+  },
+  description:
+    'Découvrez le portfolio de Zo Rojo, développeur web spécialisé en React, Next.js et Node.js.',
+}
+
+export default function Home() {
+  const featuredProjects = getFeaturedProjects()
+
+  return (
+    <>
+      <div className={styles.hero}>
+        <div className={styles.heroContent}>
+          <h1 className={styles.heroTitle}>
+            Bonjour, je suis <span className={styles.highlight}>Rojo Zo</span>
+          </h1>
+          <p className={styles.heroSubtitle}>
+            Développeur Web Full-Stack
+          </p>
+          <p className={styles.heroDescription}>
+            Je crée des applications web modernes, performantes et accessibles
+            avec React, Next.js et Node.js.
+          </p>
+          <div className={styles.heroButtons}>
+            <Link href="/projets" className={`${styles.btn} ${styles.btnPrimary}`}>
+              Voir mes projets
+            </Link>
+            <Link href="/contact" className={`${styles.btn} ${styles.btnSecondary}`}>
+              Me contacter
+            </Link>
+          </div>
+
+          <div className={styles.tagsContainer}>
+            {technologies.map((tech) => (
+              <Tag key={tech}>{tech}</Tag>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <section className={`container ${styles.featuredSection}`}>
+        <h2 className={styles.sectionTitle}>Projets mis en avant</h2>
+        <div className={styles.featuredGrid}>
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </section>
+    </>
+  )
+}
+```
+
+### ⚠️ Vérifie les styles dans `app/page.module.css`
+
+Le code ci-dessus utilise `.featuredSection`, `.sectionTitle`, `.featuredGrid`. Assure-toi qu'ils existent :
+
+```css
+.featuredSection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #364AB0;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+```
+
+*(Si tu avais déjà ajouté les styles pour `featuredCard`, `featuredImageWrapper`, etc., tu peux les supprimer : le `ProjectCard` a maintenant ses propres styles.)*
+
+---
+
+## 📄 Étape 5 — Refactorer `app/projets/page.js`
+
+📄 **`app/projets/page.js`** *(beaucoup plus simple)*
+
+```jsx
+import styles from './page.module.css'
+import ProjectCard from '@/components/ProjectCard/ProjectCard'
+import { getProjects } from '@/lib/data'
+
+export const metadata = {
+  title: 'Mes Projets',
+  description:
+    'Découvrez les projets sur lesquels j\'ai travaillé : applications web, API, outils.',
+}
+
+export default function Projects() {
+  const projects = getProjects()
+
+  return (
+    <div className={styles.container}>
+      <h1 className={styles.title}>Mes Projets</h1>
+      <p className={styles.description}>
+        Découvrez les projets sur lesquels j&apos;ai travaillé
+      </p>
+
+      <div className={styles.grid}>
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </div>
+    </div>
+  )
+}
+```
+
+### 🎁 Nettoyage de `app/projets/page.module.css`
+
+Tu peux maintenant **supprimer** tous les styles de carte (ils sont dans `ProjectCard.module.css`) :
+
+```css
+/* ✅ À GARDER */
+.container { ... }
+.title { ... }
+.description { ... }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* ❌ À SUPPRIMER (déplacés dans ProjectCard.module.css) */
+.card { ... }
+.card:hover { ... }
+.card h2 { ... }
+.card p { ... }
+.imageWrapper { ... }
+.image { ... }
+.content { ... }
+.tags { ... }
+.tags span { ... }
+.viewMore { ... }
+```
+
+**Le CSS module de la page ne contient plus que le layout de la grille et des titres** — c'est le principe même de la séparation des responsabilités.
+
+---
+
+## 📄 Étape 6 — Refactorer `app/formation/page.js`
+
+📄 **`app/formation/page.js`** *(même schéma)*
+
+```jsx
+import styles from './page.module.css'
+import FormationCard from '@/components/FormationCard/FormationCard'
+import { getFormations } from '@/lib/data'
+
+export const metadata = {
+  title: 'Mes Formations',
+  description:
+    'Découvrez les parcours diplômants d\'OpenClassrooms que j\'ai suivis.',
+}
+
+export default function Formations() {
+  const formations = getFormations()
+
+  return (
+    <div className={styles.container}>
+      <h1 className={styles.title}>Mes Formations</h1>
+      <p className={styles.description}>
+        Découvrez les parcours diplômants d&apos;OpenClassrooms
+      </p>
+
+      <div className={styles.grid}>
+        {formations.map((formation) => (
+          <FormationCard key={formation.id} formation={formation} />
+        ))}
+      </div>
+    </div>
+  )
+}
+```
+
+### 🎁 Nettoyage de `app/formation/page.module.css`
+
+Idem : garde `.container`, `.title`, `.description`, `.grid`. Supprime tout le reste.
+
+---
+
+## 📄 Étape 7 — Simplifier les pages `[slug]` avec `lib/data.js`
+
+### `app/projets/[slug]/page.js`
+
+```jsx
+import { notFound } from 'next/navigation'
+import styles from './page.module.css'
+import { getProjectBySlug, getProjects } from '@/lib/data'
+
+export function generateStaticParams() {
+  return getProjects().map((project) => ({
+    slug: project.slug,
+  }))
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const project = getProjectBySlug(slug)
+
+  if (!project) {
+    return {
+      title: 'Projet non trouvé',
+      description: 'Ce projet n\'existe pas ou a été supprimé.',
+    }
+  }
+
+  return {
+    title: project.title,
+    description: project.shortDescription,
+    openGraph: {
+      title: project.title,
+      description: project.shortDescription,
+      images: [project.image],
+    },
+  }
+}
+
+export default async function ProjectDetail({ params }) {
+  const { slug } = await params
+  const project = getProjectBySlug(slug)
+
+  if (!project) notFound()
+
+  return (
+    // ... code de la page inchangé
+  )
+}
+```
+
+### `app/formation/[slug]/page.js`
+
+```jsx
+import { notFound } from 'next/navigation'
+import styles from './page.module.css'
+import { getFormationBySlug, getFormations } from '@/lib/data'
+
+export function generateStaticParams() {
+  return getFormations().map((formation) => ({
+    slug: formation.slug,
+  }))
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const formation = getFormationBySlug(slug)
+
+  if (!formation) {
+    return {
+      title: 'Formation non trouvée',
+      description: 'Cette formation n\'existe pas ou a été supprimée.',
+    }
+  }
+
+  return {
+    title: formation.title,
+    description: formation.shortDescription,
+    openGraph: {
+      title: formation.title,
+      description: formation.shortDescription,
+      images: [formation.image],
+    },
+  }
+}
+
+export default async function FormationDetail({ params }) {
+  const { slug } = await params
+  const formation = getFormationBySlug(slug)
+
+  if (!formation) notFound()
+
+  return (
+    // ... code de la page inchangé
+  )
+}
+```
+
+---
+
+## 📁 Arborescence finale
+
+```
+mon-portfolio/
+├── data/
+│   ├── projects.json
+│   └── formations.json
+├── lib/
+│   └── data.js                          ← 🆕
+├── components/
+│   ├── Tag/
+│   ├── Navigation/
+│   ├── ContactForm/
+│   ├── ProjectCard/                     ← 🆕
+│   │   ├── ProjectCard.jsx
+│   │   └── ProjectCard.module.css
+│   └── FormationCard/                   ← 🆕
+│       ├── FormationCard.jsx
+│       └── FormationCard.module.css
+└── app/
+    ├── page.js                          ✏️  corrigé + simplifié
+    ├── projets/
+    │   ├── page.js                      ✏️  simplifié
+    │   ├── page.module.css              ✏️  nettoyé
+    │   └── [slug]/page.js               ✏️  utilise lib/data
+    ├── formation/
+    │   ├── page.js                      ✏️  simplifié
+    │   ├── page.module.css              ✏️  nettoyé
+    │   └── [slug]/page.js               ✏️  utilise lib/data
+    └── ...
+```
+
+---
+
+## 🧪 Test
+
+```bash
+npm run dev
+```
+
+| URL | Vérifier |
+|---|---|
+| `/` | ✅ **L'erreur a disparu** — section « Projets mis en avant » affiche les 2 projets `featured: true` |
+| `/projets` | ✅ 4 cartes s'affichent via `<ProjectCard>` |
+| `/projets/taskflow-app` | ✅ Page de détail OK |
+| `/formation` | ✅ 3 cartes via `<FormationCard>` |
+| `/formation/integrateur-web` | ✅ Page de détail OK |
+
+```bash
+npm run build
+```
+
+Doit passer sans erreur, avec `● (SSG)` sur les 2 routes dynamiques.
+
+---
+
+## 📝 Commits — 2 commits atomiques
+
+### Commit 1 — `lib/data.js`
+
+```bash
+git add lib/data.js
+git commit -F- <<'EOF'
+refactor(data): centralise les accès aux données dans lib/data.js
+
+Crée un point d'entrée unique pour lire les projets et les formations.
+Les pages n'importent plus directement les JSON ni ne refont
+find() / filter() à chaque fois.
+
+Fonctions exportées :
+- getProjects() / getProjectBySlug(slug) / getFeaturedProjects()
+- getFormations() / getFormationBySlug(slug) / getFeaturedFormations()
+
+Toutes sont synchrones et destinées aux Server Components uniquement.
+EOF
+```
+
+### Commit 2 — Composants Card + refactor + fix de l'erreur
+
+```bash
+git add components/ProjectCard/ components/FormationCard/ \
+        app/page.js app/page.module.css \
+        app/projets/page.js app/projets/page.module.css \
+        app/formation/page.js app/formation/page.module.css \
+        app/projets/[slug]/page.js app/formation/[slug]/page.js
+git commit -F- <<'EOF'
+refactor(ui): extrait ProjectCard/FormationCard et simplifie les pages
+
+Corrige aussi l'erreur `projectsData is not defined` dans
+app/page.js (import manquant) en remplaçant l'accès direct par
+`getFeaturedProjects()` de lib/data.
+
+- `components/ProjectCard/` et `components/FormationCard/` :
+  - composants Server (pas de 'use client')
+  - affichent image, titre, shortDescription, tags, lien
+  - styles déplacés depuis les CSS modules des pages
+- `app/page.js` :
+  - utilise `getFeaturedProjects()`
+  - affiche les projets via `<ProjectCard>`
+  - nouvelle section « Projets mis en avant »
+- `app/projets/page.js` et `app/formation/page.js` :
+  - utilisent `getProjects()` / `getFormations()`
+  - rendent via `<ProjectCard>` / `<FormationCard>`
+  - CSS modules nettoyés (ne gardent que container/title/description/grid)
+- `app/projets/[slug]/page.js` et `app/formation/[slug]/page.js` :
+  - utilisent `getProjectBySlug` / `getFormationBySlug`
+  - `generateStaticParams` et `generateMetadata` s'appuient sur
+    `getProjects()` / `getFormations()`
+EOF
+```
+
+---
+
+## 🎯 Réponse à ta question
+
+> *« Est-ce qu'il y a lien avec les améliorations futures ? »*
+
+**Non**, l'erreur `projectsData is not defined` était **uniquement un import manquant** dans `app/page.js`. Ça n'avait aucun rapport avec les composants Card ou `lib/data.js`.
+
+**Mais** en faisant ces refactorings **maintenant**, tu obtiens exactement ce qui aurait évité l'erreur :
+- `getFeaturedProjects()` remplace l'accès direct au JSON
+- Impossible d'oublier un import puisque la fonction encapsule l'accès
+
+C'est un des bénéfices classiques de la centralisation : **les erreurs d'import disparaissent** parce que les pages n'ont plus affaire qu'à des fonctions nommées. 🎯
+
+---
+
+---
+
+# Chapitre performance — on attaque 🚀
+
+Plan complet en 8 étapes, chacune testable. À la fin : images optimisées, polices auto-hébergées, preload sur les pages de détail, et une image locale pour au moins une formation.
+
+---
+
+## 🎯 Étape 1 — `next.config.mjs` : autoriser les domaines d'images
+
+Sans cette étape, `<Image>` **plante** dès qu'il voit une URL externe (`placehold.co`, etc.).
+
+📄 **`next.config.mjs`** *(remplace tout)*
+
+```js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+      },
+      {
+        protocol: 'https',
+        hostname: 'oc-static.imgix.net',
+      },
+    ],
+  },
+}
+
+export default nextConfig
+```
+
+> ⚠️ Next.js refuse par défaut **toutes** les images externes. C'est une protection contre les fuites de données (tracking pixels, SSRF). Chaque domaine doit être déclaré explicitement.
+
+---
+
+## 🎯 Étape 2 — `app/layout.js` : Inter + Poppins
+
+Ton layout utilise actuellement `Geist` et `Geist_Mono`. On passe à **Inter** (texte) + **Poppins** (titres), comme demandé.
+
+📄 **`app/layout.js`** *(remplace tout)*
+
+```js
+import { Inter, Poppins } from 'next/font/google'
+import './globals.css'
+import Navigation from '@/components/Navigation/Navigation'
+import Footer from '@/components/Footer/Footer'
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+})
+
+const poppins = Poppins({
+  weight: ['400', '600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-poppins',
+})
+
+export const metadata = {
+  title: {
+    default: 'Portfolio de Zo Rojo',
+    template: '%s | Portfolio de Zo Rojo',
+  },
+  description: 'Développeur web passionné par React et Next.js',
+}
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="fr" className={`${inter.variable} ${poppins.variable}`}>
+      <body className={inter.className}>
+        <Navigation />
+        <main>{children}</main>
+        <Footer />
+      </body>
+    </html>
+  )
+}
+```
+
+### Pourquoi ça marche
+
+- **`subsets: ['latin']`** → télécharge uniquement les caractères utilisés (~20 Ko au lieu de 100 Ko+)
+- **`display: 'swap'`** → affiche une police système en attendant, évite le **FOIT** (Flash Of Invisible Text)
+- **`variable: '--font-inter'`** → expose la police comme variable CSS, utilisable dans `globals.css`
+- **`className={inter.className}`** sur `<body>` → applique Inter à tout le contenu par défaut
+- **`className={...}` sur `<html>`** → rend les variables CSS disponibles **partout** dans le DOM
+- **Zéro requête vers Google Fonts** au runtime → les fichiers `.woff2` sont servis depuis `/_next/static/media/`, hébergés par ton serveur
+
+---
+
+## 🎯 Étape 3 — `app/globals.css` : appliquer les polices
+
+📄 **`app/globals.css`** — ajoute (ou remplace le bloc `body`) :
+
+```css
+body {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #333;
+  background-color: #fafafa;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+```
+
+Le reste du fichier (reset `*`, `.container`, `.title`, `.description`) ne change pas.
+
+---
+
+## 🎯 Étape 4 — `components/ProjectCard/ProjectCard.jsx` : `<img>` → `<Image>`
+
+📄 **`components/ProjectCard/ProjectCard.jsx`** *(remplace tout)*
+
+```jsx
+import Link from 'next/link'
+import Image from 'next/image'
+import styles from './ProjectCard.module.css'
+import Tag from '@/components/Tag/Tag'
+
+export default function ProjectCard({ project }) {
+  return (
+    <Link href={`/projets/${project.slug}`} className={styles.card}>
+      <div className={styles.imageWrapper}>
+        <Image
+          src={project.image}
+          alt={project.title}
+          width={800}
+          height={500}
+          className={styles.image}
+        />
+      </div>
+      <div className={styles.content}>
+        <h2>{project.title}</h2>
+        <p>{project.shortDescription}</p>
+        <div className={styles.tags}>
+          {project.tags.map((tech) => (
+            <Tag key={tech}>{tech}</Tag>
+          ))}
+        </div>
+        <span className={styles.viewMore}>Voir le projet →</span>
+      </div>
+    </Link>
+  )
+}
+```
+
+### ⚠️ Le CSS ne change pas
+
+Le `.image { width: 100%; height: 100%; object-fit: cover }` du CSS module **continue de s'appliquer** à la balise `<img>` interne que Next.js génère. Le `aspect-ratio: 16/10` du wrapper + `width: 800, height: 500` (ratio identique) → **zéro CLS**.
+
+---
+
+## 🎯 Étape 5 — `components/FormationCard/FormationCard.jsx` : même traitement
+
+📄 **`components/FormationCard/FormationCard.jsx`** *(remplace tout)*
+
+```jsx
+import Link from 'next/link'
+import Image from 'next/image'
+import styles from './FormationCard.module.css'
+
+export default function FormationCard({ formation }) {
+  return (
+    <Link href={`/formation/${formation.slug}`} className={styles.card}>
+      <div className={styles.imageWrapper}>
+        <Image
+          src={formation.image}
+          alt={formation.title}
+          width={800}
+          height={500}
+          className={styles.image}
+        />
+      </div>
+      <div className={styles.content}>
+        <h2>{formation.title}</h2>
+        <p>{formation.shortDescription}</p>
+        <div className={styles.tags}>
+          {formation.tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+        <span className={styles.viewMore}>Voir la formation →</span>
+      </div>
+    </Link>
+  )
+}
+```
+
+---
+
+## 🎯 Étape 6 — `app/projets/[slug]/page.js` : `<Image>` + `preload`
+
+📄 **`app/projets/[slug]/page.js`** *(remplace tout)*
+
+```jsx
+import Image from 'next/image'
+import { notFound } from 'next/navigation'
+import styles from './page.module.css'
+import { getProjectBySlug, getProjects } from '@/lib/data'
+
+export function generateStaticParams() {
+  return getProjects().map((project) => ({
+    slug: project.slug,
+  }))
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const project = getProjectBySlug(slug)
+
+  if (!project) {
+    return {
+      title: 'Projet non trouvé',
+      description: "Ce projet n'existe pas ou a été supprimé.",
+    }
+  }
+
+  return {
+    title: project.title,
+    description: project.shortDescription,
+    openGraph: {
+      title: project.title,
+      description: project.shortDescription,
+      images: [project.image],
+    },
+  }
+}
+
+export default async function ProjectDetail({ params }) {
+  const { slug } = await params
+  const project = getProjectBySlug(slug)
+
+  if (!project) notFound()
+
+  return (
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h1 className={styles.title}>{project.title}</h1>
+        <p className={styles.description}>{project.longDescription}</p>
+      </div>
+
+      <div className={styles.content}>
+        <div className={styles.imageWrapper}>
+          <Image
+            src={project.image}
+            alt={project.title}
+            width={800}
+            height={500}
+            className={styles.image}
+            preload
+          />
+        </div>
+
+        <div className={styles.details}>
+          <h2>Technologies utilisées</h2>
+          <div className={styles.technologies}>
+            {project.tags.map((tech) => (
+              <span key={tech} className={styles.tech}>
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div className={styles.links}>
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.link}
+            >
+              Voir le code →
+            </a>
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.link} ${styles.linkPrimary}`}
+            >
+              Voir la démo →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+### `preload` (Next 16) vs `priority` (Next 15 et avant)
+
+| Version | Prop | Effet |
+|---|---|---|
+| **Next.js 16+** | `preload` | Ajoute `<link rel="preload">` et désactive le lazy load |
+| **Next.js ≤ 15** | `priority` | Idem |
+
+Si tu es en **Next 15**, remplace `preload` par `priority` :
+
+```jsx
+<Image
+  src={project.image}
+  alt={project.title}
+  width={800}
+  height={500}
+  className={styles.image}
+  priority
+/>
+```
+
+> 💡 Utilise `preload`/`priority` **uniquement** pour l'image **au-dessus de la ligne de flottaison** (hero, première image visible). Sur les cartes de la grille (étape 4 et 5), on ne le met pas → les images sont chargées en lazy par défaut.
+
+---
+
+## 🎯 Étape 7 — `app/formation/[slug]/page.js` : même traitement
+
+📄 **`app/formation/[slug]/page.js`** *(remplace tout)*
+
+```jsx
+import Image from 'next/image'
+import { notFound } from 'next/navigation'
+import styles from './page.module.css'
+import { getFormationBySlug, getFormations } from '@/lib/data'
+
+export function generateStaticParams() {
+  return getFormations().map((formation) => ({
+    slug: formation.slug,
+  }))
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const formation = getFormationBySlug(slug)
+
+  if (!formation) {
+    return {
+      title: 'Formation non trouvée',
+      description: "Cette formation n'existe pas ou a été supprimée.",
+    }
+  }
+
+  return {
+    title: formation.title,
+    description: formation.shortDescription,
+    openGraph: {
+      title: formation.title,
+      description: formation.shortDescription,
+      images: [formation.image],
+    },
+  }
+}
+
+export default async function FormationDetail({ params }) {
+  const { slug } = await params
+  const formation = getFormationBySlug(slug)
+
+  if (!formation) notFound()
+
+  return (
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h1 className={styles.title}>{formation.title}</h1>
+        <p className={styles.description}>{formation.longDescription}</p>
+      </div>
+
+      <div className={styles.content}>
+        <div className={styles.imageWrapper}>
+          <Image
+            src={formation.image}
+            alt={formation.title}
+            width={800}
+            height={500}
+            className={styles.image}
+            preload
+          />
+        </div>
+
+        <div className={styles.details}>
+          <h2>Détails</h2>
+          <div className={styles.technologies}>
+            {formation.tags.map((tag) => (
+              <span key={tag} className={styles.tech}>
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+---
+
+## 🎯 Étape 8 — Image locale pour une formation + metadata formation
+
+### 8.1 — Créer le dossier et une image SVG
+
+📁 **`public/images/formations/`** *(nouveau dossier)*
+
+Crée le fichier **`public/images/formations/integrateur-web.svg`** :
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g fill="#ffffff" font-family="sans-serif" text-anchor="middle">
+    <text x="400" y="220" font-size="64" font-weight="700">Intégrateur Web</text>
+    <text x="400" y="280" font-size="24" opacity="0.85">Bac +2 · 9 mois</text>
+    <text x="400" y="360" font-size="18" opacity="0.7">HTML · CSS · Accessibilité</text>
+  </g>
+</svg>
+```
+
+### 8.2 — Utiliser cette image dans `data/formations.json`
+
+📄 **`data/formations.json`** — modifie l'entrée `integrateur-web` :
+
+```json
+{
+  "id": 1,
+  "slug": "integrateur-web",
+  "title": "Intégrateur Web",
+  "shortDescription": "Formation en Intégration Web",
+  "longDescription": "Formation en Intégration Web. Apprenez à créer des sites web responsive et accessibles, en maîtrisant HTML, CSS et les bonnes pratiques d'accessibilité.",
+  "image": "/images/formations/integrateur-web.svg",
+  "tags": ["Bac +2", "9 mois"],
+  "featured": true
+}
+```
+
+Les deux autres (`testeur-logiciel`, `developpeur-low-code`) gardent `https://placehold.co/800x500/png`.
+
+> 💡 Pour une image **locale**, **aucun remotePattern n'est requis** — c'est déjà sous ton contrôle. Next.js optimise automatiquement les SVG (pas de conversion) et les JPG/PNG/WebP (conversion en AVIF/WebP + redimensionnement).
+
+### 8.3 — Metadata formation (si pas déjà fait)
+
+Vérifie que **`app/formation/page.js`** a bien :
+
+```js
+export const metadata = {
+  title: 'Mes Formations',
+  description: 'Découvrez les parcours diplômants d\'OpenClassrooms que j\'ai suivis.',
+}
+```
+
+Si ce n'est pas déjà en place, ajoute-le.
+
+---
+
+## 🧪 Test complet
+
+```bash
+npm run dev
+```
+
+### 1. Vérifier l'optimisation des images
+
+Ouvre Chrome DevTools → onglet **Network** → filtre **Img** :
+
+| Avant | Après |
+|---|---|
+| `/projets/taskflow-app` → 1 requête vers `placehold.co` en `image/png` (taille originale) | 1 requête vers `/_next/image?url=...` en `image/webp` (ou `avif` si supporté) |
+| Plusieurs images dans la grille | Images des cartes hors-écran chargées en **lazy** (visible quand tu scrolles) |
+| `<img src="/images/...">` | `<img src="/_next/image?url=%2Fimages%2F..." loading="lazy" decoding="async">` |
+
+### 2. Vérifier les polices
+
+Onglet **Network** → filtre **Font** :
+
+- ❌ Avant : requêtes vers `fonts.googleapis.com` et `fonts.gstatic.com`
+- ✅ Après : fichiers `.woff2` servis depuis `/_next/static/media/...`
+
+Onglet **Elements** : cherche `<html class="...__variable_xxx ...__variable_yyy">` → les variables CSS `--font-inter` et `--font-poppins` doivent apparaître dans le `<style>` ou dans `getComputedStyle`.
+
+### 3. Vérifier `preload`
+
+Sur `/projets/taskflow-app`, onglet **Elements** → `<head>` :
+
+```html
+<link rel="preload" as="image" href="/_next/image?url=...&w=1920&q=75"/>
+```
+
+La balise `<link rel="preload">` pour l'image principale est présente. ✅
+
+### 4. Vérifier le SVG local
+
+`/formation/integrateur-web` → l'image SVG s'affiche avec le dégradé violet et le texte « Intégrateur Web ».
+
+### 5. Lighthouse
+
+```bash
+npm run build
+npm start
+```
+
+Puis Chrome DevTools → **Lighthouse** → **Analyze page load** :
+
+| Métrique | Cible |
+|---|---|
+| Performance | **90+** |
+| LCP | **< 2.5 s** |
+| CLS | **< 0.1** |
+| First Contentful Paint | **< 1.8 s** |
+
+---
+
+## 📝 Commits — 3 commits atomiques
+
+### Commit 1 — Configuration (images externes + polices)
+
+```bash
+git add next.config.mjs app/layout.js app/globals.css
+git commit -F- <<'EOF'
+perf: active l'optimisation d'images et next/font
+
+- `next.config.mjs` : ajoute `remotePatterns` pour placehold.co et
+  oc-static.imgix.net (sinon <Image> rejette les URLs externes)
+- `app/layout.js` :
+  - remplace Geist par Inter (texte) + Poppins (titres)
+  - `display: 'swap'` pour éviter le FOIT
+  - variables CSS `--font-inter` / `--font-poppins` exposées sur <html>
+  - `inter.className` appliqué sur <body>
+- `app/globals.css` :
+  - `body { font-family: var(--font-inter) }`
+  - `h1..h6 { font-family: var(--font-poppins) }`
+EOF
+```
+
+### Commit 2 — Composant `<Image>` partout
+
+```bash
+git add components/ProjectCard/ProjectCard.jsx \
+        components/FormationCard/FormationCard.jsx \
+        app/projets/[slug]/page.js \
+        app/formation/[slug]/page.js
+git commit -F- <<'EOF'
+perf(images): remplace <img> par next/image dans les cartes et détails
+
+- `ProjectCard` et `FormationCard` : <Image width=800 height=500>
+  - lazy load automatique (aucune prop preload sur les cartes)
+  - dimensions fixes → zéro CLS
+  - conversion auto en WebP/AVIF
+- `app/projets/[slug]/page.js` et `app/formation/[slug]/page.js` :
+  - <Image preload> pour l'image principale (LCP optimisé)
+  - en Next 15 : remplacer `preload` par `priority`
+- Le CSS (width/height 100%, object-fit: cover) reste inchangé
+EOF
+```
+
+### Commit 3 — Image locale + metadata formations
+
+```bash
+git add public/images/formations/integrateur-web.svg \
+        data/formations.json \
+        app/formation/page.js \
+        app/formation/[slug]/page.js
+git commit -F- <<'EOF'
+feat(formations): image locale SVG + metadata SEO
+
+- Ajoute `public/images/formations/integrateur-web.svg` : image
+  vectorielle dégradée (pas d'optimisation nécessaire pour SVG)
+- `data/formations.json` : `integrateur-web.image` pointe vers le
+  fichier local au lieu de placehold.co
+- Vérifie que `app/formation/page.js` expose bien `metadata` (title
+  + description) et que `app/formation/[slug]/page.js` utilise
+  `generateMetadata` avec openGraph
+EOF
+```
+
+---
+
+## 📊 Récapitulatif des gains
+
+| Optimisation | Avant | Après |
+|---|---|---|
+| **Images** | PNG 800×500 servi brut (~50-100 Ko) | WebP/AVIF auto (~20-40 Ko), + responsive si plusieurs tailles |
+| **CLS** | Layout saute au chargement des images | 0 (dimensions fixes) |
+| **Lazy load** | Toutes les images chargées d'un coup | Seules les visibles chargent, le reste à la demande |
+| **LCP** (image détail) | Découverte tardive | `<link rel="preload">` → chargement prioritaire |
+| **Polices** | Google Fonts (requête externe, FOIT) | Auto-hébergées (aucune requête tierce, `display: swap`) |
+| **Taille des fonts** | Toutes les graisses (~200 Ko) | 3 graisses uniquement + subset latin (~30 Ko) |
+
+---
+
+## 🎁 Bonus — 4 améliorations optionnelles
+
+Si tu veux pousser plus loin :
+
+### 1. `sizes` sur les images responsives
+
+Sur les cartes de la grille, ajoute `sizes` pour que Next.js choisisse la bonne résolution :
+
+```jsx
+<Image
+  src={project.image}
+  alt={project.title}
+  width={800}
+  height={500}
+  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+  className={styles.image}
+/>
+```
+
+→ Évite de télécharger une image 800px pour un écran 375px.
+
+### 2. `placeholder="blur"` sur les images
+
+Pour un effet de flou pendant le chargement :
+
+```jsx
+<Image
+  ...
+  placeholder="blur"
+  blurDataURL="data:image/svg+xml;base64,..."
+/>
+```
+
+Nécessite un `blurDataURL` (base64 d'une mini-image). Utile sur les vraies photos haute résolution.
+
+### 3. `qualities` dans `next.config.mjs`
+
+Par défaut Next.js sert en qualité 75. Tu peux autoriser d'autres valeurs :
+
+```js
+images: {
+  qualities: [50, 75, 90],
+  remotePatterns: [...],
+}
+```
+
+Puis `quality={90}` sur une image de hero.
+
+### 4. Remplacer `placehold.co` par des SVG locaux
+
+Les placeholders externes ajoutent une latence (DNS + TLS vers un domaine tiers). Un SVG local par projet, comme pour `integrateur-web`, supprimerait tous les appels externes. C'est l'idéal pour un portfolio en production.
+
+---
+
+## 🎯 Tu peux tester
+
+```bash
+npm run build && npm start
+```
+
+Ouvre `/projets`, `/projets/taskflow-app`, `/formation`, `/formation/integrateur-web`, puis lance **Lighthouse** sur chaque page. Tu devrais voir **90+ en Performance** et **100 en SEO** si les métadonnées sont bien en place. 🚀
+
+Dis-moi les résultats (ou si une étape coince) et on ajuste.
+
+---
+
+---
+
+
+
+---
+
+---
+
 
 
 ---

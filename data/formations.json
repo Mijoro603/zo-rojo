@@ -5,7 +5,7 @@
     "title": "Intégrateur Web",
     "shortDescription": "Formation en Intégration Web",
     "longDescription": "Formation en Intégration Web. Apprenez à créer des sites web responsive et accessibles, en maîtrisant HTML, CSS et les bonnes pratiques d'accessibilité.",
-    "image": "https://placehold.co/800x500/png",
+    "image": "/images/formations/integrateur-web.svg",
     "tags": ["Bac +2", "9 mois"],
     "featured": true
   },
