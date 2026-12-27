@@ -1,55 +1,54 @@
 'use server'
 
-import { Resend } from 'resend'
-
-const TO_EMAIL = process.env.CONTACT_EMAIL_TO || 'mijoro.ei@email.com'
+const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_URL
 
 export async function sendContactMessage(formData) {
   const name = formData.get('name')?.toString().trim()
-  const email = formData.get('email')?.toString().trim()
+  const phone = formData.get('phone')?.toString().trim() || ''
+  const facebook = formData.get('facebook')?.toString().trim() || ''
   const message = formData.get('message')?.toString().trim()
 
   // Validation
-  if (!name || !email || !message) {
-    return { error: 'Tous les champs sont requis.' }
+  if (!name || !message) {
+    return { error: 'Le nom et le message sont requis.' }
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { error: 'Adresse email invalide.' }
+
+  // Au moins un moyen de contact (téléphone OU facebook)
+  if (!phone && !facebook) {
+    return { error: 'Merci de laisser un numéro WhatsApp ou un contact Facebook.' }
   }
+
   if (message.length < 10) {
     return { error: 'Le message est trop court (minimum 10 caractères).' }
   }
 
-  // Vérifier la clé AVANT d'instancier le client
-  const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) {
-    console.error('RESEND_API_KEY manquante dans .env.local')
+  if (!APPS_SCRIPT_URL) {
+    console.error('APPS_SCRIPT_URL manquante dans .env.local')
     return { error: 'Configuration serveur incomplète.' }
   }
 
-  const resend = new Resend(apiKey)
-
   try {
-    // ⚠️ Le SDK retourne { data, error } — il ne lance PAS d'exception
-    const { data, error } = await resend.emails.send({
-      from: 'Portfolio <onboarding@resend.dev>',
-      to: TO_EMAIL,
-      replyTo: email,
-      subject: `Nouveau message de ${name}`,
-      text: `De : ${name} <${email}>\n\n${message}`,
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, phone, facebook, message }),
     })
 
-    // ✅ Vérification explicite de l'erreur
-    if (error) {
-      console.error('Erreur Resend :', error)
-      return { error: `Erreur d'envoi : ${error.message || 'inconnue'}` }
+    if (!res.ok) {
+      console.error('Apps Script HTTP', res.status)
+      return { error: "Erreur lors de l'envoi." }
     }
 
-    console.log('Email envoyé :', data?.id)
+    const data = await res.json()
+
+    if (!data.success) {
+      console.error('Apps Script error :', data.error)
+      return { error: "Erreur lors de l'enregistrement." }
+    }
+
     return { success: true }
   } catch (err) {
-    // Filet de sécurité pour les erreurs réseau uniquement
     console.error('Erreur réseau :', err)
-    return { error: "Erreur réseau lors de l'envoi." }
+    return { error: "Erreur réseau. Vérifie ta connexion et réessaie." }
   }
 }
