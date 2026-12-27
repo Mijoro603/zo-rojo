@@ -2,6 +2,13 @@ import { notFound } from 'next/navigation'
 import styles from './page.module.css'
 import projectsData from '@/data/projects.json'
 
+// 🆕 Génère toutes les pages statiques au moment du build
+export function generateStaticParams() {
+  return projectsData.map((project) => ({
+    slug: project.slug,
+  }))
+}
+
 export default async function ProjectDetail({ params }) {
   const { slug } = await params
 
