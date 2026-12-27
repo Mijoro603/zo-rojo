@@ -1,28 +1,8 @@
-import Link from "next/link";
-import styles from "./page.module.css";
+import Link from 'next/link'
+import styles from './page.module.css'
+import formationsData from '@/data/formations.json'
 
 export default function Formations() {
-  const formations = [
-    {
-      slug: "integrateur-web",
-      title: "Intégrateur Web",
-      description: "Formation en Intégration Web",
-      tags: ["Bac +2", "9 mois"],
-    },
-    {
-      slug: "testeur-logiciel",
-      title: "Testeur Logiciel",
-      description: "Formation en Test Logiciel",
-      tags: ["Bac +2", "9 mois"],
-    },
-    {
-      slug: "developpeur-low-code",
-      title: "Développeur Low-Code",
-      description: "Formation en Développement Low-Code",
-      tags: ["Bac +2", "6 mois"],
-    },
-  ];
-
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>Mes Formations</h1>
@@ -31,23 +11,32 @@ export default function Formations() {
       </p>
 
       <div className={styles.grid}>
-        {formations.map((formation) => (
+        {formationsData.map((formation) => (
           <Link
             href={`/formation/${formation.slug}`}
-            key={formation.slug}
+            key={formation.id}
             className={styles.card}
           >
-            <h2>{formation.title}</h2>
-            <p>{formation.description}</p>
-            <div className={styles.tags}>
-              {formation.tags.map((tag, index) => (
-                <span key={index}>{tag}</span>
-              ))}
+            <div className={styles.imageWrapper}>
+              <img
+                src={formation.image}
+                alt={formation.title}
+                className={styles.image}
+              />
             </div>
-            <span className={styles.viewMore}>Voir la formation →</span>
+            <div className={styles.content}>
+              <h2>{formation.title}</h2>
+              <p>{formation.shortDescription}</p>
+              <div className={styles.tags}>
+                {formation.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+              <span className={styles.viewMore}>Voir la formation →</span>
+            </div>
           </Link>
         ))}
       </div>
     </div>
-  );
+  )
 }
