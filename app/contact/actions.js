@@ -2,59 +2,7 @@
 
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
-// L'email de destination (le tien). Mets-le aussi dans .env.local si tu
-// veux le changer sans redéployer : CONTACT_EMAIL_TO=...
-const TO_EMAIL = process.env.CONTACT_EMAIL_TO || 'razosalama12050@email.com'
-
-export async function sendContactMessage(formData) {
-  const name = formData.get('name')?.toString().trim()
-  const email = formData.get('email')?.toString().trim()
-  const message = formData.get('message')?.toString().trim()
-
-  // Validation basique
-  if (!name || !email || !message) {
-    return { error: 'Tous les champs sont requis.' }
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { error: 'Adresse email invalide.' }
-  }
-  if (message.length < 10) {
-    return { error: 'Le message est trop court (minimum 10 caractères).' }
-  }
-
-  // ⚠️ Si la clé manque, on renvoie une erreur explicite plutôt qu'un crash
-  if (!process.env.RESEND_API_KEY) {
-    console.error('RESEND_API_KEY manquante dans .env.local')
-    return { error: 'Configuration serveur incomplète.' }
-  }
-
-  try {
-    await resend.emails.send({
-      // ⚠️ onboarding@resend.dev fonctionne pour TESTER, mais uniquement
-      //    vers ton propre email (celui du compte Resend).
-      //    Pour envoyer vers n'importe qui, vérifie un domaine custom
-      //    (ex: contact@mondomaine.com) dans le dashboard Resend.
-      from: 'Portfolio <onboarding@resend.dev>',
-      to: TO_EMAIL,
-      replyTo: email,
-      subject: `Nouveau message de ${name}`,
-      text: `De : ${name} <${email}>\n\n${message}`,
-    })
-
-    return { success: true }
-  } catch (err) {
-    console.error('Erreur Resend :', err)
-    return { error: "Erreur lors de l'envoi. Merci de réessayer." }
-  }
-}
-
-/* 'use server'
-
-import { Resend } from 'resend'
-
-const resend = new Resend(process.env.RESEND_API_KEY)
+const TO_EMAIL = process.env.CONTACT_EMAIL_TO || 'mijoro.ei@email.com'
 
 export async function sendContactMessage(formData) {
   const name = formData.get('name')?.toString().trim()
@@ -66,35 +14,42 @@ export async function sendContactMessage(formData) {
     return { error: 'Tous les champs sont requis.' }
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { error: 'Email invalide.' }
+    return { error: 'Adresse email invalide.' }
   }
   if (message.length < 10) {
-    return { error: 'Le message est trop court (min. 10 caractères).' }
+    return { error: 'Le message est trop court (minimum 10 caractères).' }
   }
 
+  // Vérifier la clé AVANT d'instancier le client
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) {
+    console.error('RESEND_API_KEY manquante dans .env.local')
+    return { error: 'Configuration serveur incomplète.' }
+  }
+
+  const resend = new Resend(apiKey)
+
   try {
-    await resend.emails.send({
+    // ⚠️ Le SDK retourne { data, error } — il ne lance PAS d'exception
+    const { data, error } = await resend.emails.send({
       from: 'Portfolio <onboarding@resend.dev>',
-      to: 'mijoro.ei@email.com',
+      to: TO_EMAIL,
+      replyTo: email,
       subject: `Nouveau message de ${name}`,
       text: `De : ${name} <${email}>\n\n${message}`,
     })
+
+    // ✅ Vérification explicite de l'erreur
+    if (error) {
+      console.error('Erreur Resend :', error)
+      return { error: `Erreur d'envoi : ${error.message || 'inconnue'}` }
+    }
+
+    console.log('Email envoyé :', data?.id)
     return { success: true }
   } catch (err) {
-    console.error('Erreur Resend :', err)
-    return { error: 'Erreur lors de l\'envoi.' }
+    // Filet de sécurité pour les erreurs réseau uniquement
+    console.error('Erreur réseau :', err)
+    return { error: "Erreur réseau lors de l'envoi." }
   }
-}*/
-
-/*
-import { Resend } from 'resend';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
-
-resend.emails.send({
-  from: 'onboarding@resend.dev',
-  to: 'mijoro.ei@gmail.com',
-  subject: 'Hello World',
-  html: '<p>Congrats on sending your <strong>first email</strong>!</p>'
-});
-*/
+}
