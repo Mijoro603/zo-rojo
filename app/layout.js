@@ -14,8 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Portfolio de Zo Rojo",
-  description: "Développeur web passionné par React et Next.js",
+  title: {
+    default: 'Portfolio de Zo Rojo',
+    template: '%s | Portfolio de Zo Rojo',
+  },
+  description: 'Développeur web passionné par React et Next.js',
 }
 
 export default function RootLayout({ children }) {

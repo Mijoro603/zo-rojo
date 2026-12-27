@@ -1,6 +1,12 @@
 import styles from './page.module.css'
 import ContactForm from '@/components/ContactForm/ContactForm'
 
+export const metadata = {
+  title: 'Contact',
+  description:
+    'Une question ? Un projet ? N\'hésitez pas à me contacter via le formulaire.',
+}
+
 export default function Contact() {
   return (
     <div className="container">

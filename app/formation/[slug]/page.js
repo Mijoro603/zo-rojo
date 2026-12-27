@@ -2,17 +2,37 @@ import { notFound } from 'next/navigation'
 import styles from './page.module.css'
 import formationsData from '@/data/formations.json'
 
-// 🆕 Pré-génère les pages de détail au build (même pattern que projets)
 export function generateStaticParams() {
   return formationsData.map((formation) => ({
     slug: formation.slug,
   }))
 }
 
+// 🆕 Génère les metadata à partir de la formation trouvée
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const formation = formationsData.find((f) => f.slug === slug)
+
+  if (!formation) {
+    return {
+      title: 'Formation non trouvée',
+      description: 'Cette formation n\'existe pas ou a été supprimée.',
+    }
+  }
+
+  return {
+    title: formation.title,
+    description: formation.shortDescription,
+    openGraph: {
+      title: formation.title,
+      description: formation.shortDescription,
+      images: [formation.image],
+    },
+  }
+}
+
 export default async function FormationDetail({ params }) {
   const { slug } = await params
-
-  // Le JSON est un TABLEAU → on cherche par slug
   const formation = formationsData.find((f) => f.slug === slug)
 
   // ✅ Bug corrigé : notFound() seul suffit (le bloc manuel était mort)

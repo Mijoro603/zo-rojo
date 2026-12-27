@@ -2,22 +2,40 @@ import { notFound } from 'next/navigation'
 import styles from './page.module.css'
 import projectsData from '@/data/projects.json'
 
-// 🆕 Génère toutes les pages statiques au moment du build
 export function generateStaticParams() {
   return projectsData.map((project) => ({
     slug: project.slug,
   }))
 }
 
-export default async function ProjectDetail({ params }) {
+// 🆕 Génère les metadata à partir du projet trouvé
+export async function generateMetadata({ params }) {
   const { slug } = await params
-
-  // Le JSON est un TABLEAU → on cherche par slug
   const project = projectsData.find((p) => p.slug === slug)
 
   if (!project) {
-    notFound()
+    return {
+      title: 'Projet non trouvé',
+      description: 'Ce projet n\'existe pas ou a été supprimé.',
+    }
   }
+
+  return {
+    title: project.title,
+    description: project.shortDescription,
+    openGraph: {
+      title: project.title,
+      description: project.shortDescription,
+      images: [project.image],
+    },
+  }
+}
+
+export default async function ProjectDetail({ params }) {
+  const { slug } = await params
+  const project = projectsData.find((p) => p.slug === slug)
+
+  if (!project) notFound()
 
   return (
     <div className={styles.container}>

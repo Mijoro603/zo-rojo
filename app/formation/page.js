@@ -2,6 +2,12 @@ import Link from 'next/link'
 import styles from './page.module.css'
 import formationsData from '@/data/formations.json'
 
+export const metadata = {
+  title: 'Mes Formations',
+  description:
+    'Découvrez les parcours diplômants d\'OpenClassrooms que j\'ai suivis.',
+}
+
 export default function Formations() {
   return (
     <div className={styles.container}>

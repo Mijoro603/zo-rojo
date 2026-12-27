@@ -10,6 +10,14 @@ const technologies = [
   "Tailwind CSS",
 ]
 
+export const metadata = {
+  title: {
+    absolute: 'Portfolio de Zo Rojo | Développeur Web Full-Stack',
+  },
+  description:
+    'Découvrez le portfolio de Zo Rojo, développeur web spécialisé en React, Next.js et Node.js.',
+}
+
 export default function Home() {
   return (
     <div className={styles.hero}>

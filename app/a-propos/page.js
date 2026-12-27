@@ -1,5 +1,11 @@
 import styles from './page.module.css'
 
+export const metadata = {
+  title: 'À propos',
+  description:
+    'Développeur web passionné, spécialisé dans l\'écosystème React et Next.js.',
+}
+
 export default function About() {
   return (
     <div className="container">
