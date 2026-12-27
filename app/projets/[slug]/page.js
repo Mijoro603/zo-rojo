@@ -1,17 +1,16 @@
 import { notFound } from 'next/navigation'
 import styles from './page.module.css'
-import projectsData from '@/data/projects.json'
+import { getProjectBySlug, getProjects } from '@/lib/data'
 
 export function generateStaticParams() {
-  return projectsData.map((project) => ({
+  return getProjects().map((project) => ({
     slug: project.slug,
   }))
 }
 
-// 🆕 Génère les metadata à partir du projet trouvé
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  const project = projectsData.find((p) => p.slug === slug)
+  const project = getProjectBySlug(slug)
 
   if (!project) {
     return {
@@ -33,7 +32,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ProjectDetail({ params }) {
   const { slug } = await params
-  const project = projectsData.find((p) => p.slug === slug)
+  const project = getProjectBySlug(slug)
 
   if (!project) notFound()
 

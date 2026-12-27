@@ -1,17 +1,16 @@
 import { notFound } from 'next/navigation'
 import styles from './page.module.css'
-import formationsData from '@/data/formations.json'
+import { getFormationBySlug, getFormations } from '@/lib/data'
 
 export function generateStaticParams() {
-  return formationsData.map((formation) => ({
+  return getFormations().map((formation) => ({
     slug: formation.slug,
   }))
 }
 
-// 🆕 Génère les metadata à partir de la formation trouvée
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  const formation = formationsData.find((f) => f.slug === slug)
+  const formation = getFormationBySlug(slug)
 
   if (!formation) {
     return {
@@ -33,7 +32,7 @@ export async function generateMetadata({ params }) {
 
 export default async function FormationDetail({ params }) {
   const { slug } = await params
-  const formation = formationsData.find((f) => f.slug === slug)
+  const formation = getFormationBySlug(slug)
 
   // ✅ Bug corrigé : notFound() seul suffit (le bloc manuel était mort)
   if (!formation) notFound()

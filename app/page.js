@@ -1,7 +1,8 @@
-import Link from 'next/link'          // 👈 ajoute l'import
+import Link from 'next/link'
 import styles from "./page.module.css"
 import Tag from "../components/Tag/Tag"
-import projectsData from '@/data/projects.json'
+import ProjectCard from '@/components/ProjectCard/ProjectCard'
+import { getFeaturedProjects } from '@/lib/data'
 
 const technologies = [
   "React",
@@ -20,7 +21,7 @@ export const metadata = {
 }
 
 export default function Home() {
-  const featuredProjects = projectsData.filter((p) => p.featured)
+  const featuredProjects = getFeaturedProjects()
 
   return (
     <>
@@ -45,38 +46,19 @@ export default function Home() {
             </Link>
           </div>
 
-           <div className={styles.tagsContainer}>
-            {technologies.map((tech, index) => (
-              <Tag key={index}>{tech}</Tag>
+          <div className={styles.tagsContainer}>
+            {technologies.map((tech) => (
+              <Tag key={tech}>{tech}</Tag>
             ))}
           </div>
         </div>
       </div>
 
-      <section className="container">
+      <section className={`container ${styles.featuredSection}`}>
         <h2 className={styles.sectionTitle}>Projets mis en avant</h2>
         <div className={styles.featuredGrid}>
           {featuredProjects.map((project) => (
-            <Link
-              key={project.id}
-              href={`/projets/${project.slug}`}
-              className={styles.featuredCard}
-            >
-              <div className={styles.featuredImageWrapper}>
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className={styles.featuredImage}
-                />
-              </div>
-              <h3>{project.title}</h3>
-              <p>{project.shortDescription}</p>
-              <div className={styles.featuredTags}>
-                {project.tags.map((tag) => (
-                  <Tag key={tag}>{tag}</Tag>
-                ))}
-              </div>
-            </Link>
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </section>

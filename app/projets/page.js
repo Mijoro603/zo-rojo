@@ -1,7 +1,6 @@
-import Link from 'next/link'
 import styles from './page.module.css'
-import projectsData from '@/data/projects.json'
-import Tag from '@/components/Tag/Tag'
+import ProjectCard from '@/components/ProjectCard/ProjectCard'
+import { getProjects } from '@/lib/data'
 
 export const metadata = {
   title: 'Mes Projets',
@@ -10,6 +9,8 @@ export const metadata = {
 }
 
 export default function Projects() {
+  const projects = getProjects()
+
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>Mes Projets</h1>
@@ -18,30 +19,8 @@ export default function Projects() {
       </p>
 
       <div className={styles.grid}>
-        {projectsData.map((project) => (
-          <Link
-            href={`/projets/${project.slug}`}
-            key={project.id}
-            className={styles.card}
-          >
-            <div className={styles.imageWrapper}>
-              <img
-                src={project.image}
-                alt={project.title}
-                className={styles.image}
-              />
-            </div>
-            <div className={styles.content}>
-              <h2>{project.title}</h2>
-              <p>{project.shortDescription}</p>
-              <div className={styles.tags}>
-                {project.tags.map((tech, index) => (
-                  <Tag key={index}>{tech}</Tag>
-                ))}
-              </div>
-              <span className={styles.viewMore}>Voir le projet →</span>
-            </div>
-          </Link>
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
     </div>
