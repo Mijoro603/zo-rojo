@@ -1,14 +1,20 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import styles from './FormationCard.module.css'
 
 export default function FormationCard({ formation }) {
   return (
     <Link href={`/formation/${formation.slug}`} className={styles.card}>
       <div className={styles.imageWrapper}>
-        <img
+        <Image
           src={formation.image}
           alt={formation.title}
+          width={800}
+          height={500}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
           className={styles.image}
+          placeholder="blur"
+          blurDataURL="data:image/svg+xml;base64,..."
         />
       </div>
       <div className={styles.content}>

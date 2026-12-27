@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import styles from './page.module.css'
 import { getProjectBySlug, getProjects } from '@/lib/data'
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }) {
   if (!project) {
     return {
       title: 'Projet non trouvé',
-      description: 'Ce projet n\'existe pas ou a été supprimé.',
+      description: "Ce projet n'existe pas ou a été supprimé.",
     }
   }
 
@@ -45,10 +46,16 @@ export default async function ProjectDetail({ params }) {
 
       <div className={styles.content}>
         <div className={styles.imageWrapper}>
-          <img
+          <Image
             src={project.image}
             alt={project.title}
+            width={800}
+            height={500}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
             className={styles.image}
+            placeholder="blur"
+            blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN88P/BfwYAB3wC924X5pAAAAAASUVORK5CYII="
+            priority
           />
         </div>
 

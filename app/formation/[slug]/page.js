@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import styles from './page.module.css'
 import { getFormationBySlug, getFormations } from '@/lib/data'
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }) {
   if (!formation) {
     return {
       title: 'Formation non trouvée',
-      description: 'Cette formation n\'existe pas ou a été supprimée.',
+      description: "Cette formation n'existe pas ou a été supprimée.",
     }
   }
 
@@ -34,18 +35,7 @@ export default async function FormationDetail({ params }) {
   const { slug } = await params
   const formation = getFormationBySlug(slug)
 
-  // ✅ Bug corrigé : notFound() seul suffit (le bloc manuel était mort)
   if (!formation) notFound()
-
-  // Si la formation n'existe pas, afficher un message
-  /* if (!formation) {
-    return (
-      <div className={styles.container}>
-        <h1>Formation non trouvée</h1>
-        <p>Cette formation n&apos;existe pas ou a été supprimée.</p>
-      </div>
-    );
-  } */
 
   return (
     <div className={styles.container}>
@@ -56,10 +46,16 @@ export default async function FormationDetail({ params }) {
 
       <div className={styles.content}>
         <div className={styles.imageWrapper}>
-          <img
+          <Image
             src={formation.image}
             alt={formation.title}
+            width={800}
+            height={500}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
             className={styles.image}
+            placeholder="blur"
+            blurDataURL="data:image/svg+xml;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN88P/BfwYAB3wC924X5pAAAAAASUVORK5CYII="
+            priority
           />
         </div>
 
