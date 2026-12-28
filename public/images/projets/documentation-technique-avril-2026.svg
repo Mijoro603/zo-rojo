@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1976D2"/>
+      <stop offset="100%" stop-color="#364AB0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <text x="400" y="220" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="700" fill="white" text-anchor="middle">Documentation technique — Avril</text>
+  <text x="400" y="268" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="700" fill="white" text-anchor="middle">2026</text>
+  <text x="400" y="430" font-family="system-ui,-apple-system,sans-serif" font-size="18" fill="white" opacity="0.85" text-anchor="middle" letter-spacing="2">PERSONNEL · 2026</text>
+</svg>
