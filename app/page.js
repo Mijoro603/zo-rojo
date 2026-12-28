@@ -37,7 +37,7 @@ export default function Home() {
             backend robuste en <strong>Node.js</strong> (Express, Hono) ou <strong>Python</strong>
             (Django, FastAPI), données structurées en <strong>PostgreSQL</strong>, MySQL ou
             SQLite, frontend en <strong>React</strong> et <strong>Next.js</strong>.
-            Mon objectif : que votre projet fonctionne dès le premier jour — et tienne
+            Mon objectif : que votre projet fonctionne dès le premier jour et tienne
             dans les six mois.
           </p>
           <div className={styles.heroButtons}>
