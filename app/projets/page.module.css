@@ -22,3 +22,89 @@
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
 }
+
+/* ─── Barre de filtres ──────────────────────────────── */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.filter,
+.filterActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: all 0.2s ease;
+  border: 1px solid #e0e0e0;
+}
+
+.filter {
+  background: white;
+  color: #555;
+}
+
+.filter:hover {
+  border-color: #364AB0;
+  color: #364AB0;
+  transform: translateY(-1px);
+}
+
+.filterActive {
+  background: #364AB0;
+  color: white;
+  border-color: #364AB0;
+  font-weight: 600;
+}
+
+.filterActive:hover {
+  background: #2a3a8c;
+  border-color: #2a3a8c;
+}
+
+.filterCount {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.filterActive .filterCount {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── État vide (catégorie sans projet) ─────────────── */
+.empty {
+  text-align: center;
+  color: #666;
+  font-size: 1.125rem;
+  padding: 3rem 0;
+  font-style: italic;
+}
+
+/* ─── Mobile ────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .filters {
+    gap: 0.5rem;
+  }
+
+  .filter,
+  .filterActive {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .filterCount {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.4rem;
+  }
+}

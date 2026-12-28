@@ -43,7 +43,7 @@ export default function Navigation() {
     <nav className={styles.nav}>
       <div className={styles.container}>
         <Link href="/" className={styles.logo} onClick={closeMenu}>
-          Mon Portfolio
+          Zo Rojo Portfolio
         </Link>
 
         <button
