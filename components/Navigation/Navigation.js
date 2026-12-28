@@ -20,14 +20,24 @@ export default function Navigation() {
   const toggleMenu = () => setIsOpen((prev) => !prev)
   const closeMenu = useCallback(() => setIsOpen(false), [])
 
-  // Ferme le menu burger à chaque changement de route (navigation
-  // programmatique, bouton Précédent/Suivant, clic sur un lien...).
-  // Le setState dans l'effect est intentionnel et idiomatique ici :
-  // il synchronise l'état React avec un événement externe (route).
-  // eslint-disable-next-line react/set-state-in-effect -- synchronisation avec usePathname externe
+  // Fermer le menu burger à chaque changement de route :
+  // - couvre les navigations programmatiques
+  // - couvre les boutons Précédent / Suivant du navigateur
+  //
+  // Désactivation ciblée de deux règles qui ne s'appliquent pas ici :
+  // 1. `exhaustive-effect-dependencies` : `pathname` est un TRIGGER
+  //    (déclencheur), pas une dépendance lue dans le body de
+  //    l'effect. La règle le voit comme "extra" mais c'est voulu —
+  //    sans lui, l'effect ne tournerait qu'au mount.
+  // 2. `set-state-in-effect` : `closeMenu()` fait un setState pour
+  //    synchroniser l'état React avec un système EXTERNE (le router
+  //    Next.js). C'est exactement le cas d'usage prévu par la règle
+  //    elle-même (synchronisation avec système externe).
+  /* oxlint-disable react/exhaustive-effect-dependencies, react/set-state-in-effect */
   useEffect(() => {
     closeMenu()
   }, [pathname, closeMenu])
+  /* oxlint-enable react/exhaustive-effect-dependencies, react/set-state-in-effect */
 
   return (
     <nav className={styles.nav}>
