@@ -2,7 +2,7 @@ import Link from 'next/link'
 import styles from "./page.module.css"
 import Tag from "../components/Tag/Tag"
 import ProjectCard from '@/components/ProjectCard/ProjectCard'
-import { getFeaturedProjects } from '@/lib/data'
+import { getFeaturedProjects, getServices } from '@/lib/data'   // 🆕 getServices
 
 const technologies = [
   "React",
@@ -22,6 +22,7 @@ export const metadata = {
 
 export default function Home() {
   const featuredProjects = getFeaturedProjects()
+  const services = getServices().slice(0, 3)   // 🆕 3 premiers services
 
   return (
     <>
@@ -60,6 +61,27 @@ export default function Home() {
           {featuredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
+        </div>
+      </section>
+
+      {/* 🆕 Section Services teaser */}
+      <section className={`container ${styles.servicesSection}`}>
+        <h2 className={styles.sectionTitle}>Mes Services</h2>
+        <div className={styles.servicesGrid}>
+          {services.map((service, index) => (
+            <div key={service.titre} className={styles.serviceCard}>
+              <span className={styles.serviceNumber} aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 className={styles.serviceTitle}>{service.titre}</h3>
+              <p className={styles.serviceDescription}>{service.description}</p>
+            </div>
+          ))}
+        </div>
+        <div className={styles.servicesCta}>
+          <Link href="/services" className={styles.servicesCtaLink}>
+            Voir tous les services →
+          </Link>
         </div>
       </section>
     </>
