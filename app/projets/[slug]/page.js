@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import styles from './page.module.css'
 import { getProjectBySlug, getProjects } from '@/lib/data'
@@ -70,22 +71,48 @@ export default async function ProjectDetail({ params }) {
           </div>
 
           <div className={styles.links}>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.link}
-            >
-              Voir le code →
-            </a>
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.link} ${styles.linkPrimary}`}
-            >
-              Voir la démo →
-            </a>
+            {/* Bouton 1 : GitHub */}
+            {project.github ? (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.link}
+              >
+                Voir le code →
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                className={`${styles.link} ${styles.linkDisabled}`}
+              >
+                Voir le code →
+              </span>
+            )}
+
+            {/* Bouton 2 : Démo */}
+            {project.demo ? (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.link} ${styles.linkPrimary}`}
+              >
+                Voir la démo →
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                className={`${styles.link} ${styles.linkPrimary} ${styles.linkDisabled}`}
+              >
+                Voir la démo →
+              </span>
+            )}
+
+            {/* Bouton 3 : Lien interne Next.js toujours actif */}
+            <Link href="/projets" className={styles.link}>
+              Voir tous les projets →
+            </Link>
           </div>
         </div>
       </div>
