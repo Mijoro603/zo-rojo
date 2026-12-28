@@ -1,8 +1,6 @@
 import styles from './Footer.module.css'
 
 // Constante calculée une seule fois au chargement du module
-// (build-time en SSG, server-start en SSR).
-// Évite l'appel impur `new Date()` à chaque render.
 const CURRENT_YEAR = new Date().getFullYear()
 
 export default function Footer() {
@@ -23,6 +21,14 @@ export default function Footer() {
           rel="noopener noreferrer"
         >
           LinkedIn
+        </a>
+        {/* 🆕 Lien CV — le download force le téléchargement */}
+        <a
+          href="/CV_Zo_Rojo.pdf"
+          download="CV_Zo_Rojo.pdf"
+          className={styles.cvLink}
+        >
+          📄 Mon CV
         </a>
       </p>
     </footer>

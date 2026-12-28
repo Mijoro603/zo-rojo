@@ -14,5 +14,23 @@
 
 .links a {
   text-decoration: none;
+  padding: 0.4rem 0.8rem;
   color: #667eea;
+}
+
+/* Lien CV — mis en valeur dans la rangée de liens sociaux */
+.cvLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.cvLink:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
 }

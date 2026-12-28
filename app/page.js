@@ -45,6 +45,14 @@ export default function Home() {
             <Link href="/contact" className={`${styles.btn} ${styles.btnSecondary}`}>
               Me contacter
             </Link>
+            {/* 🆕 Bouton CV */}
+            <a
+              href="/CV_Zo_Rojo.pdf"
+              download="CV_Zo_Rojo.pdf"
+              className={`${styles.btn} ${styles.btnSecondary}`}
+            >
+              Télécharger mon CV
+            </a>
           </div>
 
           <div className={styles.tagsContainer}>
