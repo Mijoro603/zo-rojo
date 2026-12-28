@@ -5,7 +5,7 @@ const SITE_URL = 'https://zo-rojo.vercel.app'
 
 export default function sitemap() {
   const staticPages = [
-    '', '/projets', '/formation', '/a-propos', '/contact',
+    '', '/projets', '/formation', '/services', '/a-propos', '/contact',
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(),
