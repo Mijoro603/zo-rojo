@@ -1270,18 +1270,21 @@
     "featured": false
   },
   {
-    "id": "mon-i1-projet-Norme-2026",
+    "id": "mon-i0-projet-Norme-2026",
     "slug": "asce-territoires-site-vitrine",
     "title": "ASCE Territoires — Site Vitrine",
     "shortDescription": "Site vitrine institutionnel pour ASCE Territoires.",
     "longDescription": "Conception et développement d'un site vitrine institutionnel réactif pour ASCE Territoires. L'interface est stylisée avec Tailwind CSS en version compilée pour une mise en page fluide et légère, tandis que jQuery et Axios assurent le dynamisme des interactions utilisateur, l'injection asynchrone de données et la gestion fluide des requêtes HTTP sans rechargement de page.",
+    "image": "/images/projets/asce-territoires-site-vitrine.svg",
     "tags": ["jQuery", "Axios", "TailwindCss"],
     "category": "Personnel",
     "year": 2026,
-    "github": "https://github.com/Mijoro603/asce-territoires"
+    "github": "https://github.com/Mijoro603/asce-territoires",
+    "demo": null,
+    "featured": false
   },
   {
-    "id": "mon-i4-projet-Norme-2026",
+    "id": "mon-i1-projet-Norme-2026",
     "slug": "portfolio-henri",
     "title": "Data Insights Analyst",
     "shortDescription": "Portfolio professionnel présentant des services d'analyse de données : analyse des sentiments, classification d'emails et reporting automatisé.",
@@ -1295,37 +1298,46 @@
     "featured": false
   },
   {
-    "id": "mon-i0-projet-Norme-2026",
+    "id": "mon-i2-projet-Norme-2026",
     "slug": "vantana-dev-site-e-commerce",
     "title": "Vantana Dev — Site E-commerce",
     "shortDescription": "Site e-commerce moderne en cours de développement.",
     "longDescription": "Conception et développement d'une plateforme e-commerce moderne avec Hono, Postgresql et React. Le projet repose sur une architecture modulaire structurée autour d'un cahier des charges fonctionnel précis, intégrant la gestion du catalogue produits, le filtrage dynamique, le panier d'achat interactif et une base de données relationnelle PostgreSQL.",
+    "image": "/images/projets/vantana-dev-site-e-commerce.svg",
     "tags": ["Hono", "Postgresql", "React"],
     "category": "Pro",
     "year": 2026,
-    "github": "https://github.com/Mijoro603/vantana-dev"
+    "github": "https://github.com/Mijoro603/vantana-dev",
+    "demo": null,
+    "featured": false
   },
   {
-    "id": "mon-i2-projet-Norme-2025",
+    "id": "mon-i3-projet-Norme-2026",
     "slug": "learn-projet-react-boutique-en-ligne",
     "title": "Boutique en ligne — Apprentissage React",
     "shortDescription": "Boutique en ligne construite pour apprendre React.",
     "longDescription": "Application web de boutique en ligne réalisée par la pratique avec React et Vite. Ce projet met en œuvre la décomposition en composants réutilisables, la gestion d'état complexe via useState, useEffect et useReducer, le filtrage par catégories, la persistance du panier dans le localStorage ainsi que des tests unitaires et d'intégration.",
+    "image": "/images/projets/learn-projet-react-boutique-en-ligne.svg",
     "tags": ["React"],
     "category": "Personnel",
-    "year": 2025,
-    "github": "https://github.com/Mijoro603/learn-projet-react"
+    "year": 2026,
+    "github": "https://github.com/Mijoro603/learn-projet-react",
+    "demo": null,
+    "featured": false
   },
   {
-    "id": "mon-i3-projet-Norme-2026",
+    "id": "mon-i4-projet-Norme-2026",
     "slug": "portfolio-zo-rojo-nextjs",
     "title": "Portfolio Zo Rojo — Next.js",
     "shortDescription": "Portfolio personnel construit avec Next.js 15, CSS Modules et déployé sur Vercel.",
     "longDescription": "Développement et mise en production d'un portfolio complet avec Next.js (App Router) et CSS Modules. L'application combine Server Components et Client Components, génère statiquement les pages de détail des projets (SSG via generateStaticParams), optimise le référencement naturel (SEO) et les médias (next/image, next/font), et intègre un formulaire de contact sécurisé par Server Action connecté à un webhook Google Apps Script pour l'enregistrement des leads dans Google Sheets.",
     "tags": ["Next.js", "React", "CSS Modules", "Vercel", "Google Apps Script"],
+    "image": "/images/projets/portfolio-zo-rojo-nextjs.svg",
     "category": "Personnel",
     "year": 2026,
     "github": "https://github.com/Mijoro603/zo-rojo",
-    "featured": true
+    "featured": true,
+    "demo": null,
+    "featured": false
   }
 ]
