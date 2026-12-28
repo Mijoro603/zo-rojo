@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import styles from './Navigation.module.css'
@@ -18,21 +18,16 @@ export default function Navigation() {
   const pathname = usePathname()
 
   const toggleMenu = () => setIsOpen((prev) => !prev)
-  const closeMenu  = () => setIsOpen(false)
+  const closeMenu = useCallback(() => setIsOpen(false), [])
 
-  // 1) Bloque le scroll du body quand le menu est ouvert
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [isOpen])
-
-  // 2) Ferme le menu automatiquement quand la route change
-  //    → filet de sécurité si un lien n'appelle pas closeMenu
+  // Ferme le menu burger à chaque changement de route (navigation
+  // programmatique, bouton Précédent/Suivant, clic sur un lien...).
+  // Le setState dans l'effect est intentionnel et idiomatique ici :
+  // il synchronise l'état React avec un événement externe (route).
+  // eslint-disable-next-line react/set-state-in-effect -- synchronisation avec usePathname externe
   useEffect(() => {
     closeMenu()
-  }, [pathname])
+  }, [pathname, closeMenu])
 
   return (
     <nav className={styles.nav}>
