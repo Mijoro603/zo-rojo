@@ -1,66 +1,122 @@
 import styles from './page.module.css'
+import Accordion from '@/components/Accordion/Accordion'
+import { getAbout, getLocalisation } from '@/lib/data'
 
 export const metadata = {
   title: 'À propos',
   description:
-    'Développeur web passionné, spécialisé dans l\'écosystème React et Next.js.',
+    "Découvrez le parcours, les compétences et l'objectif professionnel de Zo Rojo, WEBMASTER & TECH Architect à Madagascar.",
 }
 
 export default function About() {
+  const about = getAbout()
+  const localisation = getLocalisation()
+
   return (
     <div className="container">
-      <h1 className="title">À propos de moi</h1>
-      
-      <div className={styles.content}>
-        <div className={styles.bio}>
-          <h2>Qui suis-je ?</h2>
-          <p>
-            Développeur web passionné avec 3 ans d&apos;expérience dans la création
-            d&apos;applications modernes et performantes. Spécialisé dans l&apos;écosystème
-            React et Next.js.
-          </p>
-          <p>
-            J&apos;aime transformer des idées en produits concrets qui résolvent
-            de vrais problèmes utilisateurs.
-          </p>
+      {/* ─── Hero ───────────────────────────────────── */}
+      <header className={styles.hero}>
+        <h1 className={styles.name}>{about.nomComplet}</h1>
+        <p className={styles.subtitle}>
+          {about.nom} · {about.poste}
+        </p>
+        <p className={styles.location}>
+          {localisation.ville} · {localisation.region} · {localisation.pays}
+        </p>
+      </header>
+
+      {/* ─── Profil ─────────────────────────────────── */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Profil</h2>
+        <p className={styles.profil}>{about.profil}</p>
+      </section>
+
+      {/* ─── Objectif ───────────────────────────────── */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Objectif</h2>
+        <blockquote className={styles.objectif}>
+          {about.objectif}
+        </blockquote>
+      </section>
+
+      {/* ─── Formation ──────────────────────────────── */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Formation</h2>
+        <p className={styles.formation}>{about.formation}</p>
+      </section>
+
+      {/* ─── Expérience ─────────────────────────────── */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Expérience professionnelle</h2>
+        <div className={styles.experiences}>
+          {about.experience.map((exp, index) => (
+            <Accordion
+              key={index}
+              title={exp.poste}
+              subtitle={exp.organisation}
+            >
+              <ul className={styles.missions}>
+                {exp.missions.map((mission, mIndex) => (
+                  <li key={mIndex}>{mission}</li>
+                ))}
+              </ul>
+            </Accordion>
+          ))}
         </div>
+      </section>
 
-        <div className={styles.skills}>
-          <h2>Compétences</h2>
-          <div className={styles.skillGrid}>
-            <div className={styles.skillCategory}>
-              <h3>Frontend</h3>
-              <ul>
-                <li>React & Next.js</li>
-                <li>JavaScript ES6+</li>
-                <li>HTML5 & CSS3</li>
-                <li>Responsive Design</li>
-              </ul>
-            </div>
-            
-            <div className={styles.skillCategory}>
-              <h3>Backend</h3>
-              <ul>
-                <li>Node.js & Express</li>
-                <li>API REST</li>
-                <li>MongoDB</li>
-                <li>PostgreSQL</li>
-              </ul>
-            </div>
+      {/* ─── Compétences ────────────────────────────── */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Compétences</h2>
 
-            <div className={styles.skillCategory}>
-              <h3>Outils</h3>
-              <ul>
-                <li>Git & GitHub</li>
-                <li>VS Code</li>
-                <li>Figma</li>
-                <li>Postman</li>
-              </ul>
+        <div className={styles.skillsGrid}>
+          <div className={styles.skillCategory}>
+            <h3 className={styles.skillCategoryTitle}>Frontend</h3>
+            <div className={styles.tags}>
+              {about.competences.frontend.map((tag) => (
+                <span key={tag} className={styles.tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.skillCategory}>
+            <h3 className={styles.skillCategoryTitle}>Backend</h3>
+            <div className={styles.tags}>
+              {about.competences.backend.map((tag) => (
+                <span key={tag} className={styles.tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.skillCategory}>
+            <h3 className={styles.skillCategoryTitle}>Bases de données</h3>
+            <div className={styles.tags}>
+              {about.competences.bdd.map((tag) => (
+                <span key={tag} className={styles.tag}>
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
         </div>
-      </div>
+
+        <Accordion
+          title="Autres compétences"
+          subtitle={`${about.competences.autres.length} outils et technologies`}
+        >
+          <div className={styles.tags}>
+            {about.competences.autres.map((tag) => (
+              <span key={tag} className={styles.tag}>
+                {tag}
+              </span>
+            ))}
+          </div>
+        </Accordion>
+      </section>
     </div>
   )
 }
-
