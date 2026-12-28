@@ -5,11 +5,9 @@ import ProjectCard from '@/components/ProjectCard/ProjectCard'
 import { getFeaturedProjects, getServices } from '@/lib/data'   // 🆕 getServices
 
 const technologies = [
-  "React",
-  "Next.js",
-  "Node.js",
-  "TypeScript",
-  "Tailwind CSS",
+  { label: 'Backend',    items: ['Node.js', 'Express', 'Hono', 'Django', 'FastAPI'] },
+  { label: 'Base de données', items: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB', 'Oracle'] },
+  { label: 'Frontend',   items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
 ]
 
 export const metadata = {
@@ -17,7 +15,7 @@ export const metadata = {
     absolute: 'Portfolio de Zo Rojo | Développeur Web Full-Stack',
   },
   description:
-    'Découvrez le portfolio de Zo Rojo, développeur web spécialisé en React, Next.js et Node.js.',
+    'Découvrez le portfolio de Zo Rojo, développeur web spécialisé en React, Next.js, python3 et Node.js.',
 }
 
 export default function Home() {
@@ -29,14 +27,18 @@ export default function Home() {
       <div className={styles.hero}>
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
-            Bonjour, je suis <span className={styles.highlight}>Rojo Zo</span>
+            Bonjour, je suis <span className={styles.highlight}>Zo Rojo</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Développeur Web Full-Stack
+            Développeur Full-Stack · 8 ans d'expérience
           </p>
           <p className={styles.heroDescription}>
-            Je crée des applications web modernes, performantes et accessibles
-            avec React, Next.js et Node.js.
+            Je conçois et livre des applications web <strong>prêtes pour la production</strong> :
+            backend robuste en <strong>Node.js</strong> (Express, Hono) ou <strong>Python</strong>
+            (Django, FastAPI), données structurées en <strong>PostgreSQL</strong>, MySQL ou
+            SQLite, frontend en <strong>React</strong> et <strong>Next.js</strong>.
+            Mon objectif : que votre projet fonctionne dès le premier jour — et tienne
+            dans les six mois.
           </p>
           <div className={styles.heroButtons}>
             <Link href="/projets" className={`${styles.btn} ${styles.btnPrimary}`}>
@@ -55,11 +57,16 @@ export default function Home() {
             </a>
           </div>
 
-          <div className={styles.tagsContainer}>
-            {technologies.map((tech) => (
-              <Tag key={tech}>{tech}</Tag>
-            ))}
-          </div>
+          {technologies.map((group) => (
+            <div key={group.label} className={styles.techGroup}>
+              <span className={styles.techGroupLabel}>{group.label}</span>
+              <div className={styles.techGroupItems}>
+                {group.items.map((tech) => (
+                  <Tag key={tech}>{tech}</Tag>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
