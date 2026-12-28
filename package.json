@@ -1,6 +1,6 @@
 {
   "name": "mon-portfolio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -12,8 +12,7 @@
   "dependencies": {
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-router-dom": "^7.18.8"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.5.3",
