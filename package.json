@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -14,6 +16,7 @@
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^16.5.3"
+    "@next/bundle-analyzer": "^16.5.3",
+    "oxlint": "^1.100.0"
   }
 }
