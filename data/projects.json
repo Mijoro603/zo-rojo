@@ -1,0 +1,1331 @@
+[
+  {
+    "id": "mon-a0-projet-Norme-2011",
+    "slug": "site-e-commerce-des-appareils-electroniques",
+    "title": "Site E-commerce des appareils électroniques",
+    "shortDescription": "J’ai participé à la création d’un site e-commerce simple et fonctionnel dédié à la vente d’appareils électroniques. Le…",
+    "longDescription": "J’ai participé à la création d’un site e-commerce simple et fonctionnel dédié à la vente d’appareils électroniques. Le projet couvrait la conception d’une interface utilisateur intuitive, la mise en place de fiches produits, et des interactions dynamiques en JavaScript. Ce travail en duo m’a permis de renforcer mes compétences en front-end, tout en développant une approche collaborative du développement .",
+    "image": "/images/projets/site-e-commerce-des-appareils-electroniques.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "category": "Académique",
+    "year": 2011,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-a1-projet-Norme-2011",
+    "slug": "logiciel-de-gestion-des-notes-cufp-fianarantsoa",
+    "title": "Logiciel de Gestion des Notes — CUFP, Fianarantsoa",
+    "shortDescription": "Ce projet consistait à développer un logiciel local permettant de gérer les notes d’étudiants. Nous avons conçu un…",
+    "longDescription": "Ce projet consistait à développer un logiciel local permettant de gérer les notes d’étudiants. Nous avons conçu un programme capable d’enregistrer, modifier et afficher les notes, tout en respectant des critères de clarté et de fiabilité. J’ai joué un rôle central dans la structuration du code, la gestion des entrées utilisateur et la logique de calcul des moyennes. Ce projet m’a donné mes premières bases en algorithmie et en travail d’équipe .",
+    "image": "/images/projets/logiciel-de-gestion-des-notes-cufp-fianarantsoa.svg",
+    "tags": [
+      "langage C"
+    ],
+    "category": "Académique",
+    "year": 2011,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-a3-projet-Norme-2012",
+    "slug": "application-web-de-gestion-des-stocks",
+    "title": "Application web de Gestion des stocks",
+    "shortDescription": "Ce projet avait pour but de créer une application web simple et fonctionnelle permettant de gérer les stocks d’un petit…",
+    "longDescription": "Ce projet avait pour but de créer une application web simple et fonctionnelle permettant de gérer les stocks d’un petit commerce. J’ai travaillé à la fois sur le front-end (interface utilisateur intuitive) et sur le back-end (gestion des produits, mises à jour des quantités, alertes de seuils). Grâce à une base de données MySQL bien structurée et une logique serveur claire en PHP, nous avons livré une solution stable qui répondait aux besoins de suivi en temps réel .",
+    "image": "/images/projets/application-web-de-gestion-des-stocks.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP",
+      "MySQL"
+    ],
+    "category": "Académique",
+    "year": 2012,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-a4-projet-Norme-2012",
+    "slug": "logiciel-de-gestion-des-stocks",
+    "title": "Logiciel de Gestion des stocks",
+    "shortDescription": "Ce projet consistait à développer un logiciel bureautique permettant la gestion des stocks d’un commerce local. En…",
+    "longDescription": "Ce projet consistait à développer un logiciel bureautique permettant la gestion des stocks d’un commerce local. En équipe de deux, nous avons conçu une interface intuitive en VB.NET, connectée à une base de données MySQL pour suivre les mouvements d’entrées et sorties de produits. J’ai activement participé à la conception des modules de saisie, à l’automatisation des opérations de contrôle de stock, et à l’optimisation des requêtes SQL. Ce projet m’a permis d’approfondir l’interaction entre couche applicative et base de données, tout en consolidant mes compétences en environnement Windows .",
+    "image": "/images/projets/logiciel-de-gestion-des-stocks.svg",
+    "tags": [
+      "VB.NET",
+      "MySQL"
+    ],
+    "category": "Académique",
+    "year": 2012,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-a5-projet-Norme-2012",
+    "slug": "application-web-de-gestion-des-ressources-humaines-centre-fiscal-b-fianarantsoa",
+    "title": "Application web de Gestion des ressources humaines — Centre Fiscal B, Fianarantsoa",
+    "shortDescription": "Ce projet, réalisé pour un centre fiscal, visait à développer une application web dédiée à la gestion du personnel :…",
+    "longDescription": "Ce projet, réalisé pour un centre fiscal, visait à développer une application web dédiée à la gestion du personnel : profils, affectations, congés et présences. En suivant une approche MERISE pour l’analyse fonctionnelle, nous avons conçu une base de données cohérente et mis en place une interface web responsive à l’aide du framework Bulma et de jQuery pour l’interactivité. Mon implication a couvert la modélisation, le développement et l’optimisation de la logique applicative .",
+    "image": "/images/projets/application-web-de-gestion-des-ressources-humaines-centre-fiscal-b-fianarantsoa.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "jQuery",
+      "PHP",
+      "MySQL"
+    ],
+    "category": "Académique",
+    "year": 2012,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-a6-projet-Norme-2013",
+    "slug": "application-web-de-gestion-de-reservation-de-train",
+    "title": "Application web de gestion de réservation de train",
+    "shortDescription": "Ce projet avait pour objectif de développer une application web permettant la réservation en ligne de billets de train.…",
+    "longDescription": "Ce projet avait pour objectif de développer une application web permettant la réservation en ligne de billets de train. En tandem, nous avons conçu un système qui gérait les itinéraires, les horaires, les disponibilités et les réservations. J’ai contribué à l’intégration du front-end avec jQuery pour rendre les interactions fluides, ainsi qu’à la mise en place du back-end en ASP/VBScript. L’accès aux données était assuré via MySQL, avec une connexion ODBC robuste. Ce projet m’a permis d’expérimenter une stack atypique et de renforcer ma capacité à concevoir des systèmes orientés utilisateur .",
+    "image": "/images/projets/application-web-de-gestion-de-reservation-de-train.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "jQuery",
+      "ASP",
+      "VBScript",
+      "MySQL"
+    ],
+    "category": "Académique",
+    "year": 2013,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-a7-projet-Norme-2013",
+    "slug": "logiciel-de-gestion-bancaire",
+    "title": "Logiciel de gestion bancaire",
+    "shortDescription": "Ce projet consistait à créer un logiciel de bureau dédié à la gestion bancaire : création de comptes, opérations de…",
+    "longDescription": "Ce projet consistait à créer un logiciel de bureau dédié à la gestion bancaire : création de comptes, opérations de débit/crédit, gestion de solde et historique des transactions. J’ai développé les interfaces graphiques avec Java Swing et structuré la base de données MySQL pour assurer la traçabilité des opérations. L’interconnexion Java/MySQL via ODBC nous a permis de maintenir la stabilité des échanges de données. Ce projet m’a donné l’occasion de combiner logique financière et rigueur technique dans un environnement sécurisé .",
+    "image": "/images/projets/logiciel-de-gestion-bancaire.svg",
+    "tags": [
+      "Java",
+      "MySQL"
+    ],
+    "category": "Académique",
+    "year": 2013,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-a8-projet-Norme-2013",
+    "slug": "application-web-de-gestion-de-bibliotheque",
+    "title": "Application web de gestion de bibliothèque",
+    "shortDescription": "Ce projet visait à concevoir une application web dédiée à la gestion complète d’une bibliothèque : ajout de livres,…",
+    "longDescription": "Ce projet visait à concevoir une application web dédiée à la gestion complète d’une bibliothèque : ajout de livres, emprunts, retours, gestion des adhérents et recherche dynamique. L’intégration de JSP avec MySQL, déployée sur un serveur Apache Tomcat, permettait une gestion fluide des données et une interface adaptable. J’ai participé au développement des formulaires de saisie, à l’implémentation des filtres de recherche et à la modélisation des flux d’interaction. Ce projet m’a permis de mieux comprendre la logique des applications multi-utilisateurs et la structuration des modules fonctionnels .",
+    "image": "/images/projets/application-web-de-gestion-de-bibliotheque.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "JSP",
+      "MySQL"
+    ],
+    "category": "Académique",
+    "year": 2013,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-a9-projet-Norme-2013",
+    "slug": "replication-mysql-en-environnement-cluster",
+    "title": "Réplication MySQL en environnement cluster",
+    "shortDescription": "Ce projet technique visait à mettre en place un système de réplication distribuée avec un cluster MySQL, déployé sur…",
+    "longDescription": "Ce projet technique visait à mettre en place un système de réplication distribuée avec un cluster MySQL, déployé sur cinq machines virtuelles tournant sous Debian. En équipe, nous avons configuré une réplication maître-esclave entre les serveurs, avec surveillance via terminal TTY et gestion centralisée via phpMyAdmin. J’ai participé à l’installation des VM, à la sécurisation des connexions MySQL et au test des synchronisations en conditions simulées. Ce projet m’a permis d’approfondir l’administration système, les réseaux, et la redondance des bases de données .",
+    "image": "/images/projets/replication-mysql-en-environnement-cluster.svg",
+    "tags": [
+      "LAMPP",
+      "phpMyAdmin",
+      "TTY"
+    ],
+    "category": "Académique",
+    "year": 2013,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b0-projet-Norme-2013",
+    "slug": "application-websocket-pour-un-chat-en-temps-reel",
+    "title": "Application WebSocket pour un chat en temps réel",
+    "shortDescription": "L’objectif de ce projet était de concevoir une application de messagerie instantanée via WebSocket, permettant une…",
+    "longDescription": "L’objectif de ce projet était de concevoir une application de messagerie instantanée via WebSocket, permettant une communication en temps réel entre plusieurs utilisateurs. En l'absence de bibliothèque prête à l'emploi, nous avons développé une solution personnalisée pour gérer les connexions persistantes, les envois de messages et le rafraîchissement asynchrone des interfaces. J’ai contribué à l’implémentation du protocole WebSocket en PHP, à la gestion des sessions utilisateur et au stockage sécurisé des historiques de chat en base de données. Ce projet a renforcé mes compétences en gestion des événements serveur et en optimisation des échanges réseau .",
+    "image": "/images/projets/application-websocket-pour-un-chat-en-temps-reel.svg",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "WebSocket (bibliothèque customisée)"
+    ],
+    "category": "Académique",
+    "year": 2013,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b1-projet-Norme-2013",
+    "slug": "application-web-de-gestion-de-stock-dren-amoron-i-mania-ambositra",
+    "title": "Application web de gestion de stock – DREN Amoron’I Mania, Ambositra",
+    "shortDescription": "Dans le cadre de mon diplôme de Licence Professionnelle, j’ai développé une application de gestion des stocks pour la…",
+    "longDescription": "Dans le cadre de mon diplôme de Licence Professionnelle, j’ai développé une application de gestion des stocks pour la Direction Régionale de l’Éducation Nationale (DREN) d’Amoron’I Mania. Seul développeur sur ce projet, j’ai mené l’intégralité du cycle de développement, de la modélisation UML de la base de données à l’implémentation de la logique métier en PHP, en passant par la création d’une interface utilisateur fluide. L’utilisation de jQuery m’a permis d’intégrer des fonctionnalités dynamiques telles que la recherche instantanée, le filtrage et les mises à jour sans rechargement. Ce projet a été un véritable exercice de rigueur et d’autonomie, et représente une concrétisation technique solide pour l’obtention de mon diplôme .",
+    "image": "/images/projets/application-web-de-gestion-de-stock-dren-amoron-i-mania-ambositra.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "jQuery",
+      "PHP",
+      "MySQL"
+    ],
+    "category": "Académique",
+    "year": 2013,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b2-projet-Norme-2014",
+    "slug": "application-ldap-pour-une-authentification-centralisee-des-utilisateurs",
+    "title": "Application LDAP pour une authentification centralisée des utilisateurs",
+    "shortDescription": "Ce projet avait pour objectif de créer une solution d'authentification centralisée des utilisateurs pour des…",
+    "longDescription": "Ce projet avait pour objectif de créer une solution d'authentification centralisée des utilisateurs pour des applications internes. Grâce à une intégration LDAP personnalisée en PHP, nous avons développé un système permettant la connexion unique (SSO) pour différents services web. J’ai travaillé à l’implémentation du protocole LDAP, à la sécurisation des accès avec des contrôles d’identité et à la structuration de la base de données pour assurer la traçabilité. Ce projet m’a donné une forte compréhension des mécanismes d’annuaire, des permissions et de l’interopérabilité entre services .",
+    "image": "/images/projets/application-ldap-pour-une-authentification-centralisee-des-utilisateurs.svg",
+    "tags": [
+      "PHP",
+      "MariaDB",
+      "bibliothèque LDAP personnalisée"
+    ],
+    "category": "Académique",
+    "year": 2014,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b3-projet-Norme-2014",
+    "slug": "application-de-recherche-operationnelle",
+    "title": "Application de Recherche Opérationnelle",
+    "shortDescription": "Ce projet consistait à développer une application algorithmique capable de calculer les chemins optimaux (le plus court…",
+    "longDescription": "Ce projet consistait à développer une application algorithmique capable de calculer les chemins optimaux (le plus court et le plus long) dans un graphe donné, en se basant sur les principes de la recherche opérationnelle. En binôme, nous avons codé une interface graphique en Java qui permettait de dessiner un graphe, d’y attribuer des poids, et d’appliquer des algorithmes adaptés (type Dijkstra, Bellman-Ford, etc.). J’ai pris en charge l’implémentation des algorithmes, la gestion des structures de données et la visualisation des résultats. Ce projet m’a permis de lier concepts mathématiques et développement applicatif .",
+    "image": "/images/projets/application-de-recherche-operationnelle.svg",
+    "tags": [
+      "Java"
+    ],
+    "category": "Académique",
+    "year": 2014,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b4-projet-Norme-2014",
+    "slug": "application-web-utilisant-le-framework-wt-en-c",
+    "title": "Application web utilisant le framework WT en C++",
+    "shortDescription": "Ce projet visait à explorer le développement web côté serveur avec le framework WT en C++. En autonomie, j’ai conçu une…",
+    "longDescription": "Ce projet visait à explorer le développement web côté serveur avec le framework WT en C++. En autonomie, j’ai conçu une application web simple avec formulaire et affichage dynamique, en appliquant les principes de programmation événementielle proposés par WT. J’ai utilisé CMake pour la compilation et Visual Studio pour le développement. Ce projet m’a permis d’expérimenter une approche originale du web, en C++, tout en renforçant mes compétences en structuration serveur et architecture orientée composant .",
+    "image": "/images/projets/application-web-utilisant-le-framework-wt-en-c.svg",
+    "tags": [
+      "C++",
+      "framework WT"
+    ],
+    "category": "Académique",
+    "year": 2014,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b5-projet-Norme-2014",
+    "slug": "application-collaborative-utilisant-elixir",
+    "title": "Application collaborative utilisant Elixir",
+    "shortDescription": "Cette application avait pour but de démontrer les capacités de programmation concurrente et distribuée offertes par…",
+    "longDescription": "Cette application avait pour but de démontrer les capacités de programmation concurrente et distribuée offertes par Elixir. En équipe, nous avons développé un service backend capable de gérer des requêtes simultanées, relié à une base MySQL pour le stockage persistant. Mon rôle a été centré sur l’implémentation de fonctions modulaires en Elixir et la mise en place de processus isolés pour des opérations indépendantes. Ce projet m’a initié à la philosophie fonctionnelle et aux architectures orientées performance .",
+    "image": "/images/projets/application-collaborative-utilisant-elixir.svg",
+    "tags": [
+      "Elixir",
+      "MariaDB"
+    ],
+    "category": "Académique",
+    "year": 2014,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b6-projet-Norme-2014",
+    "slug": "analyse-des-outils-open-source-pour-uml",
+    "title": "Analyse des outils open source pour UML",
+    "shortDescription": "Ce projet combinait une étude comparative des outils open source de modélisation UML et le développement d’une…",
+    "longDescription": "Ce projet combinait une étude comparative des outils open source de modélisation UML et le développement d’une interface web simple pour explorer et documenter les outils: Vusial Paradigm, Modelio, Win'design, starUML et plantUML. En utilisant JSP pour le front-end et MySQL comme moteur de stockage, nous avons conçu un système permettant de visualiser les caractéristiques, compatibilités et usages de chaque solution UML. J’ai participé à l'exploration de Modelio, à la collecte des données, à la structuration des fiches descriptives et à la mise en place des modules d’évaluation. Ce projet a renforcé mon approche méthodique de l’analyse fonctionnelle et de la documentation technique.",
+    "image": "/images/projets/analyse-des-outils-open-source-pour-uml.svg",
+    "tags": [
+      "JSP",
+      "MariaDB"
+    ],
+    "category": "Académique",
+    "year": 2014,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b7-projet-Norme-2015",
+    "slug": "application-mobile-android",
+    "title": "Application mobile Androïd",
+    "shortDescription": "Ce projet avait pour objectif de concevoir une application mobile simple tournant sur Android, avec stockage local des…",
+    "longDescription": "Ce projet avait pour objectif de concevoir une application mobile simple tournant sur Android, avec stockage local des données utilisateurs via SQLite. En équipe, nous avons imaginé un petit système de gestion de contacts et intégré une interface XML responsive, des interactions fluides en Java, et une base légère embarquée. J’ai contribué à la conception des écrans, au flux de navigation et à la synchronisation avec la base locale. Ce projet m’a permis de m’initier au développement mobile Android, à la gestion des ressources et à l’adaptation multiplateforme via émulation .",
+    "image": "/images/projets/application-mobile-android.svg",
+    "tags": [
+      "Java",
+      "XML",
+      "SQLite Outils : Android Studio",
+      "émulateur HTC (simulation)"
+    ],
+    "category": "Académique",
+    "year": 2015,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b8-projet-Norme-2015",
+    "slug": "logiciel-de-gestion-des-eleves-avec-utilisation-de-trigger-de-mysql",
+    "title": "Logiciel de gestion des éléves avec utilisation de TRIGGER de MySQL",
+    "shortDescription": "Cette application bureautique visait à gérer efficacement les informations relatives aux élèves : inscription, notes,…",
+    "longDescription": "Cette application bureautique visait à gérer efficacement les informations relatives aux élèves : inscription, notes, statuts, redoublements, etc. L'originalité du projet reposait sur l'utilisation avancée des TRIGGER de MySQL, combinés à des procédures stockées, des fonctions SQL, des VIEWS et des INDEX pour optimiser les performances. J’ai conçu la base de données relationnelle, développé l’interface graphique en Java (via Swing), et automatisé des règles de gestion via des scripts SQL déclenchés à chaque opération critique. Ce projet a renforcé ma maîtrise de la programmation événementielle côté base de données et de l’architecture applicative Java/MySQL .",
+    "image": "/images/projets/logiciel-de-gestion-des-eleves-avec-utilisation-de-trigger-de-mysql.svg",
+    "tags": [
+      "Java",
+      "SQL",
+      "MariaDB"
+    ],
+    "category": "Académique",
+    "year": 2015,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-b9-projet-Norme-2015",
+    "slug": "application-webservices-restful-avec-spring-boot",
+    "title": "Application webservices RESTful avec Spring Boot",
+    "shortDescription": "Ce projet visait à concevoir une application de gestion dotée d’une architecture RESTful, à base de microservices. En…",
+    "longDescription": "Ce projet visait à concevoir une application de gestion dotée d’une architecture RESTful, à base de microservices. En équipe, nous avons développé un backend Java avec Spring Boot exposant des API REST, et un front-end moderne en Svelte. La base de données MariaDB assurait la persistance des données métier. J’ai participé à la création des endpoints, à la structuration des entités et à la communication entre les couches via des services et des contrôleurs. Ce projet m’a permis d’acquérir une bonne maîtrise du découpage applicatif, de la sérialisation JSON et du modèle MVC côté Spring .",
+    "image": "/images/projets/application-webservices-restful-avec-spring-boot.svg",
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "Svelte",
+      "MariaDB"
+    ],
+    "category": "Académique",
+    "year": 2015,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c0-projet-Norme-2015",
+    "slug": "application-web-avec-razor-c-et-mariadb",
+    "title": "Application web avec Razor (C# et MariaDB)",
+    "shortDescription": "Cette application avait pour objectif de gérer des opérations courantes (gestion d’articles, utilisateurs,…",
+    "longDescription": "Cette application avait pour objectif de gérer des opérations courantes (gestion d’articles, utilisateurs, transactions…) via une interface Razor en ASP.NET. Le backend en C# interagissait avec MariaDB, et des échanges en WebSocket (bibliothèque customisée) permettaient des mises à jour dynamiques. J’ai activement participé au développement des pages Razor, à la configuration du modèle de données, et à la logique métier en C#. Ce projet m’a permis de consolider mes compétences sur la stack .NET, notamment la séparation entre vue et logique métier, et les formulaires dynamiques avec Razor .",
+    "image": "/images/projets/application-web-avec-razor-c-et-mariadb.svg",
+    "tags": [
+      "C#",
+      "Razor (ASP.NET)",
+      "MariaDB"
+    ],
+    "category": "Académique",
+    "year": 2015,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c1-projet-Norme-2016",
+    "slug": "application-web-de-gestion-de-navire-et-gens-de-mer-apmf-toliara",
+    "title": "Application web de gestion de navire et gens de mer — APMF, Toliara",
+    "shortDescription": "Pour valider mon Master Professionnel, j’ai développé seul une application de gestion complète dédiée à…",
+    "longDescription": "Pour valider mon Master Professionnel, j’ai développé seul une application de gestion complète dédiée à l’administration maritime, incluant le suivi des navires, des marins, des licences, des inspections ainsi que les embarquements et débarquements. L'application repose sur 22 tables relationnelles, conçues à l’aide de la méthode 2TUP (Two Tracks Unified Process), qui m’a permis d’assurer une modélisation métier rigoureuse, des documents bien structurés et une validation progressive des exigences fonctionnelles. J’ai utilisé le framework CodeIgniter pour l’architecture MVC, avec une base PostgreSQL garantissant l’intégrité des transactions. Le front-end responsive est conçu avec Bootstrap et jQuery, assurant une navigation fluide et intuitive. Ce projet représente une vitrine technique complète de mes compétences, mené en autonomie totale dans le cadre de mon mémoire de fin d’études .",
+    "image": "/images/projets/application-web-de-gestion-de-navire-et-gens-de-mer-apmf-toliara.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP",
+      "Bootstrap",
+      "jQuery",
+      "CodeIgniter",
+      "PostgreSQL"
+    ],
+    "category": "Académique",
+    "year": 2016,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c2-projet-Norme-2017",
+    "slug": "application-web-de-gestion-des-annonces-2017",
+    "title": "Application web de gestion des annonces — 2017",
+    "shortDescription": "Développée en autonomie, cette application permet la publication, la modification et le classement d’annonces dans une…",
+    "longDescription": "Développée en autonomie, cette application permet la publication, la modification et le classement d’annonces dans une interface fluide et responsive. Structurée avec le framework CodeIgniter en architecture MVC, elle offre une gestion complète des contenus dynamiques via un back-office sécurisé. J’ai conçu la base MariaDB, intégré les styles avec Bootstrap et automatisé les actions utilisateurs grâce à jQuery. Ce projet m’a permis de mettre en œuvre une application orientée service avec une attention particulière portée à la simplicité d’administration .",
+    "image": "/images/projets/application-web-de-gestion-des-annonces-2017.svg",
+    "tags": [
+      "Bootstrap",
+      "jQuery",
+      "CodeIgniter",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2017,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c3-projet-Norme-2018",
+    "slug": "site-vitrine-de-l-inscae-version-1-0-2018",
+    "title": "Site vitrine de l’INSCAE – Version 1.0 — 2018",
+    "shortDescription": "Ce projet consistait à concevoir le premier site vitrine institutionnel pour l’INSCAE, avec une interface élégante et…",
+    "longDescription": "Ce projet consistait à concevoir le premier site vitrine institutionnel pour l’INSCAE, avec une interface élégante et animée. J’ai intégré de nombreux effets visuels en jQuery, pensé l’identité graphique avec Bootstrap, et structuré les données avec PHP/MariaDB. L’objectif était de présenter l’établissement, ses formations et son actualité dans un site dynamique et accessible. Ce projet m’a permis de démontrer mes compétences en web design, en structuration de contenu institutionnel, responsive et fidèle à l’image de l'institution, et en intégration fluide d’animations front-end .",
+    "image": "/images/projets/site-vitrine-de-l-inscae-version-1-0-2018.svg",
+    "tags": [
+      "Bootstrap",
+      "jQuery",
+      "PHP",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2018,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c4-projet-Norme-2018",
+    "slug": "site-web-de-restaurant-2018",
+    "title": "Site web de restaurant — 2018",
+    "shortDescription": "Inspiré du célèbre tutoriel de Grafikart, ce projet m’a permis d’approfondir la structure et le design d’un site web de…",
+    "longDescription": "Inspiré du célèbre tutoriel de Grafikart, ce projet m’a permis d’approfondir la structure et le design d’un site web de restaurant avec menus, animations et responsive design. J’ai repris les bases du tutoriel tout en y apportant mes propres ajustements visuels et fonctionnels. Ce projet m’a aidé à renforcer mes compétences en intégration HTML/CSS, le référencement naturel (SEO via le balise title et meta qui a l'attribut description) et à explorer les effets dynamiques en JavaScript. Il reste une belle démonstration de mon autonomie et de mon goût pour le design interactif .",
+    "image": "/images/projets/site-web-de-restaurant-2018.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "category": "Personnel",
+    "year": 2018,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c5-projet-Norme-2019",
+    "slug": "application-web-de-blog-2019",
+    "title": "Application web de blog — 2019",
+    "shortDescription": "Ce projet consistait à développer une application simple permettant de publier des articles dans un format blog. J’ai…",
+    "longDescription": "Ce projet consistait à développer une application simple permettant de publier des articles dans un format blog. J’ai conçu l’interface utilisateur avec Bootstrap pour assurer un affichage responsive, et utilisé PHP pour créer un système de gestion des publications, catégories et commentaires. Les contenus sont stockés et gérés via MariaDB, avec des requêtes optimisées pour l’affichage chronologique et la pagination. Réalisé de manière autonome, ce projet m’a permis de maîtriser la création d’un site éditorial complet, depuis la base de données jusqu’à la navigation front-end .",
+    "image": "/images/projets/application-web-de-blog-2019.svg",
+    "tags": [
+      "Bootstrap",
+      "PHP",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2019,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c6-projet-Norme-2019",
+    "slug": "application-php-de-lecture-de-fichiers-markdown-2019",
+    "title": "Application PHP de lecture de fichiers Markdown — 2019",
+    "shortDescription": "Cette application permet de lire et d’afficher dynamiquement des fichiers Markdown (.md) en PHP, avec mise en forme…",
+    "longDescription": "Cette application permet de lire et d’afficher dynamiquement des fichiers Markdown (.md) en PHP, avec mise en forme HTML automatique pour la documentation. J’ai intégré une bibliothèque Markdown en PHP pour le parsing, et utilisé jQuery pour gérer les interactions telles que la navigation entre fichiers et la recherche par mot-clé. Les fichiers sont versionnés via Git et peuvent être associés à des métadonnées stockées en MariaDB. Ce projet m’a permis de renforcer ma maîtrise des formats légers, de la gestion de contenu simplifiée, et de l’interprétation dynamique des fichiers côté serveur .",
+    "image": "/images/projets/application-php-de-lecture-de-fichiers-markdown-2019.svg",
+    "tags": [
+      "PHP (avec bibliothèque Markdown)",
+      "jQuery",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2019,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c7-projet-Norme-2019",
+    "slug": "application-php-de-lecture-modification-et-gestion-de-fichiers-json-txt-2019",
+    "title": "Application PHP de lecture, modification et gestion de fichiers JSON/TXT — 2019",
+    "shortDescription": "Ce projet consistait à créer une interface web capable de lire, modifier, renommer et ajouter dynamiquement des…",
+    "longDescription": "Ce projet consistait à créer une interface web capable de lire, modifier, renommer et ajouter dynamiquement des fichiers JSON ou TXT, sans passer par le déploiement manuel. En utilisant les fonctions natives PHP telles que json_encode(), json_decode() et file_get_contents(), j’ai conçu une application qui traite les fichiers depuis le serveur, tout en intégrant une interface Bootstrap pour une expérience utilisateur intuitive. Grâce à cURL, l'application peut également interagir avec des ressources externes. Ce projet m’a permis d’explorer la gestion de contenu structurée depuis le web, avec une logique orientée automatisation .",
+    "image": "/images/projets/application-php-de-lecture-modification-et-gestion-de-fichiers-json-txt-2019.svg",
+    "tags": [
+      "PHP",
+      "cURL",
+      "Bootstrap"
+    ],
+    "category": "Personnel",
+    "year": 2019,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c8-projet-Norme-2019",
+    "slug": "application-javascript-de-lecture-des-fichiers-json-txt-avec-ajax-2019",
+    "title": "Application JavaScript de lecture des fichiers JSON/TXT avec AJAX — 2019",
+    "shortDescription": "Ce projet explore la lecture de fichiers JSON et TXT directement via des appels AJAX en JavaScript, sans rechargement…",
+    "longDescription": "Ce projet explore la lecture de fichiers JSON et TXT directement via des appels AJAX en JavaScript, sans rechargement de page. L’application utilise différentes méthodes de récupération — XMLHttpRequest, fetch API et jQuery — pour afficher dynamiquement le contenu. Avec Bootstrap, l’interface est responsive et agréable à naviguer. Ce projet m’a permis de tester plusieurs techniques de parsing côté client et de comprendre la gestion asynchrone des ressources textuelles. Il représente une belle synthèse entre légèreté, efficacité et interactivité .",
+    "image": "/images/projets/application-javascript-de-lecture-des-fichiers-json-txt-avec-ajax-2019.svg",
+    "tags": [
+      "JavaScript",
+      "jQuery",
+      "AJAX (XMLHttpRequest $ajax, fetch)",
+      "Bootstrap"
+    ],
+    "category": "Personnel",
+    "year": 2019,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-c9-projet-Norme-2019",
+    "slug": "mini-framework-php-inspire-de-codeigniter-2019",
+    "title": "Mini-framework PHP inspiré de CodeIgniter — 2019",
+    "shortDescription": "Ce projet ambitieux consistait à concevoir mon propre mini-framework PHP, inspiré de la structure de CodeIgniter, afin…",
+    "longDescription": "Ce projet ambitieux consistait à concevoir mon propre mini-framework PHP, inspiré de la structure de CodeIgniter, afin d’optimiser et centraliser les bonnes pratiques acquises tout au long de l’année 2019. J’ai intégré des fonctionnalités clés : routage simplifié, traitement Markdown, appels AJAX, gestion des réponses JSON et organisation MVC. Le front-end est propulsé par Bootstrap et les échanges asynchrones par jQuery et cURL. Ce framework personnalisé m’a offert une base modulable pour des projets futurs, consolidant mes compétences en architecture logicielle et en réutilisabilité du code .",
+    "image": "/images/projets/mini-framework-php-inspire-de-codeigniter-2019.svg",
+    "tags": [
+      "PHP (avec bibliothèque Markdown)",
+      "jQuery",
+      "Bootstrap",
+      "cURL",
+      "AJAX",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2019,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d0-projet-Norme-2020",
+    "slug": "site-vitrine-de-l-inscae-version-2-0-2020",
+    "title": "Site vitrine de l’INSCAE — Version 2.0 — 2020",
+    "shortDescription": "Pour cette seconde version du site vitrine de l’INSCAE, j’ai personnalisé intégralement le design, en optant pour une…",
+    "longDescription": "Pour cette seconde version du site vitrine de l’INSCAE, j’ai personnalisé intégralement le design, en optant pour une interface plus sobre et optimisée, avec des animations réduites pour améliorer la performance et l’accessibilité. Le site repose sur mon propre mini-framework PHP, garantissant flexibilité et maintenance simplifiée. Les contenus sont structurés dans MariaDB, et le front-end responsive est propulsé par Bootstrap. Ce projet marque une étape importante dans mon parcours professionnel, en mettant en œuvre mes propres outils et une approche mature du développement web institutionnel .",
+    "image": "/images/projets/site-vitrine-de-l-inscae-version-2-0-2020.svg",
+    "tags": [
+      "Bootstrap",
+      "mini-framework PHP",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2020,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d1-projet-Norme-2020",
+    "slug": "deux-applications-web-pour-apprendre-sass-2020",
+    "title": "Deux applications web pour apprendre SASS — 2020",
+    "shortDescription": "Ce projet est composé de deux interfaces web développées dans le but d’apprendre et de maîtriser SASS, le langage de…",
+    "longDescription": "Ce projet est composé de deux interfaces web développées dans le but d’apprendre et de maîtriser SASS, le langage de préprocesseur CSS. La première est une application classique orientée design, la seconde est un site touristique fictif, intégrant des styles modulaires et des fonctionnalités SCSS telles que les variables, mixins, et nesting. J’ai également rédigé une documentation technique en Markdown pour accompagner le projet et formaliser les notions apprises. Ce travail m’a permis d’améliorer l’organisation de mes feuilles de style et de mieux structurer mes interfaces selon une approche modulaire .",
+    "image": "/images/projets/deux-applications-web-pour-apprendre-sass-2020.svg",
+    "tags": [
+      "HTML",
+      "SCSS (SASS lang)"
+    ],
+    "category": "Personnel",
+    "year": 2020,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d2-projet-Norme-2020",
+    "slug": "application-angular-openclassrooms-apprentissage-front-end-avance-2020",
+    "title": "Application Angular OpenClassrooms – Apprentissage front-end avancé — 2020",
+    "shortDescription": "Ce projet s’inscrit dans une démarche d’apprentissage avancée du framework Angular à travers le parcours proposé par…",
+    "longDescription": "Ce projet s’inscrit dans une démarche d’apprentissage avancée du framework Angular à travers le parcours proposé par OpenClassrooms. J’ai développé les bases d’une application front-end avec des composants Angular, en intégrant du SCSS pour styliser les vues et Node.js comme environnement de développement. Le projet est resté partiellement inachevé à partir des versions 2 et 3, mais il m’a permis de comprendre la logique des modules, des services, du routing Angular, et de la manipulation des observables. Ce défi technique m’a poussé à sortir de ma zone de confort et à affiner mes compétences front-end.",
+    "image": "/images/projets/application-angular-openclassrooms-apprentissage-front-end-avance-2020.svg",
+    "tags": [
+      "Angular (TypeScript)",
+      "Git",
+      "SCSS",
+      "Node.js"
+    ],
+    "category": "Formation",
+    "year": 2020,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d3-projet-Norme-2020",
+    "slug": "serie-d-applications-php-7-avec-pdo-js-sass-et-git-2020",
+    "title": "Série d'applications PHP 7 — avec PDO, JS, SASS et Git — 2020",
+    "shortDescription": "Ce projet regroupe plusieurs mini-applications PHP que j’ai développées dans une démarche d’auto-perfectionnement, en…",
+    "longDescription": "Ce projet regroupe plusieurs mini-applications PHP que j’ai développées dans une démarche d’auto-perfectionnement, en suivant le célèbre tutoriel de Grafikart. Chaque application utilise PDO pour l’accès aux données, avec une séparation claire entre logique métier et affichage. J’ai intégré des styles avancés en SASS, des interactions dynamiques en JavaScript, et structuré le code avec Git pour versionner mes travaux. En complément, j’ai rédigé des documentations Markdown pour formaliser mes acquis. Ce projet m’a permis de consolider mes bonnes pratiques en développement PHP moderne et en gestion collaborative de code .",
+    "image": "/images/projets/serie-d-applications-php-7-avec-pdo-js-sass-et-git-2020.svg",
+    "tags": [
+      "PHP (PDO)",
+      "JavaScript",
+      "SASS",
+      "Git",
+      "Markdown"
+    ],
+    "category": "Personnel",
+    "year": 2020,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d4-projet-Norme-2021",
+    "slug": "apprentissage-approfondi-de-mysql-et-sql-2021",
+    "title": "Apprentissage approfondi de MySQL et SQL — 2021",
+    "shortDescription": "Dans une démarche d’approfondissement des bases de données, j’ai exploré les fonctionnalités avancées de MySQL et…",
+    "longDescription": "Dans une démarche d’approfondissement des bases de données, j’ai exploré les fonctionnalités avancées de MySQL et MariaDB : création de procédures stockées, de fonctions paramétrées, et mise en œuvre de triggers pour automatiser la gestion des données. Grâce à MySQL Workbench et phpmyadmin, j’ai pu visualiser mes modèles relationnels et tester les interactions complexes en temps réel. J’ai également rédigé une documentation structurée en Markdown, regroupant mes scripts, cas d’usage et bonnes pratiques. Ce projet a marqué un tournant dans ma maîtrise des bases de données transactionnelles et dans la rédaction technique claire .",
+    "image": "/images/projets/apprentissage-approfondi-de-mysql-et-sql-2021.svg",
+    "tags": [
+      "SQL (procédures, fonctions, triggers)",
+      "MariaDB",
+      "Git",
+      "Markdown"
+    ],
+    "category": "Formation",
+    "year": 2021,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d5-projet-Norme-2021",
+    "slug": "apprentissage-de-oracle-12c-et-utilisation-de-oracle-apex-2021",
+    "title": "Apprentissage de Oracle 12C et utilisation de Oracle APEX — 2021",
+    "shortDescription": "Ce projet avait pour objectif d’explorer l’écosystème Oracle, en découvrant à la fois le fonctionnement de Oracle…",
+    "longDescription": "Ce projet avait pour objectif d’explorer l’écosystème Oracle, en découvrant à la fois le fonctionnement de Oracle Database 12C et les possibilités offertes par la plateforme Oracle APEX. En autonomie, j’ai expérimenté la création d’applications web simplifiées via APEX, la conception de tables relationnelles, l’écriture de procédures en PL/SQL, et la structuration de requêtes SQL avancées. Je n’ai pas rédigé de documentation Markdown cette fois-ci, mais j’ai réalisé une série de captures d’écran commentées, utiles pour présenter mes acquis. Ce projet a renforcé ma capacité à aborder des solutions professionnelles robustes dans l’environnement Oracle .",
+    "image": "/images/projets/apprentissage-de-oracle-12c-et-utilisation-de-oracle-apex-2021.svg",
+    "tags": [
+      "SQL",
+      "PL/SQL",
+      "OracleDB"
+    ],
+    "category": "Formation",
+    "year": 2021,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d6-projet-Norme-2021",
+    "slug": "application-pipeline-avec-logstash-pour-elasticsearch-et-kibana-2021",
+    "title": "Application pipeline avec Logstash pour Elasticsearch et Kibana — 2021",
+    "shortDescription": "Ce projet technique avait pour objectif de mettre en œuvre un pipeline de traitement et d’indexation de données en…",
+    "longDescription": "Ce projet technique avait pour objectif de mettre en œuvre un pipeline de traitement et d’indexation de données en utilisant Logstash avec Elasticsearch et Kibana pour la visualisation. En parallèle, j’ai développé un script en jPython pour alimenter les bases MySQL et SQLite, en simulant des flux de données. Le pipeline extrait, transforme et transmet les informations vers Elasticsearch, où elles sont analysées et visualisées via Kibana. Ce projet complexe m’a permis de mieux comprendre les systèmes ELK, les connecteurs Logstash, et l’intégration multi-base. La documentation associée en Markdown recense les étapes, difficultés rencontrées et solutions testées .",
+    "image": "/images/projets/application-pipeline-avec-logstash-pour-elasticsearch-et-kibana-2021.svg",
+    "tags": [
+      "Console jPython",
+      "XAMPP",
+      "phpMyAdmin",
+      "SQLiteStudio"
+    ],
+    "category": "Personnel",
+    "year": 2021,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d7-projet-Norme-2021",
+    "slug": "utilisation-de-google-workspace-creation-de-comptes-github-gitlab-2021",
+    "title": "Utilisation de Google Workspace + création de comptes GitHub/GitLab — 2021",
+    "shortDescription": "Ce projet m’a permis d’explorer en profondeur les outils de productivité de Google Workspace : rédaction collaborative…",
+    "longDescription": "Ce projet m’a permis d’explorer en profondeur les outils de productivité de Google Workspace : rédaction collaborative avec Docs, gestion tabulaire avec Sheets, présentations dynamiques avec Slides et intégration pédagogique via Google Classroom. J’ai également découvert le développement léger avec AppScript, en automatisant certaines actions (formulaires, alertes, etc.). En parallèle, j’ai créé mes comptes sur GitHub et GitLab, ce qui m’a permis de comprendre les bases du versionnement, de l’hébergement de projet, et de la collaboration open source. Ce projet représente une étape importante vers une pratique professionnelle organisée et ouverte .",
+    "image": "/images/projets/utilisation-de-google-workspace-creation-de-comptes-github-gitlab-2021.svg",
+    "tags": [
+      "AppScript",
+      "Git"
+    ],
+    "category": "Personnel",
+    "year": 2021,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d8-projet-Norme-2021",
+    "slug": "application-rest-avec-postman-et-php-curl-2021",
+    "title": "Application REST avec Postman et PHP cURL — 2021",
+    "shortDescription": "Ce projet technique consistait à tester l’interaction entre un client REST et une API distante via Postman. En suivant…",
+    "longDescription": "Ce projet technique consistait à tester l’interaction entre un client REST et une API distante via Postman. En suivant le tutoriel OpenClassrooms, j’ai réalisé une application PHP capable de consommer des endpoints REST comme ceux proposés par https://jsonplaceholder.typicode.com/posts. Grâce à cURL, j’ai effectué des requêtes GET, POST, PUT et DELETE en simulant des opérations sur des ressources JSON. Le développement back-end s’est révélé fluide et instructif, m’offrant une meilleure compréhension des mécanismes de RESTful API, du format JSON, et des outils de test comme Postman .",
+    "image": "/images/projets/application-rest-avec-postman-et-php-curl-2021.svg",
+    "tags": [
+      "PHP",
+      "cURL",
+      "API REST",
+      "Postman"
+    ],
+    "category": "Personnel",
+    "year": 2021,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-d9-projet-Norme-2022",
+    "slug": "creation-d-une-api-restful-simple-avec-php-pdo-et-sqlite-2022",
+    "title": "Création d’une API RESTful simple avec PHP, PDO et SQLite — 2022",
+    "shortDescription": "Ce projet visait à créer une API RESTful légère en PHP, avec PDO comme couche d’accès à la base SQLite, afin de…",
+    "longDescription": "Ce projet visait à créer une API RESTful légère en PHP, avec PDO comme couche d’accès à la base SQLite, afin de simplifier la manipulation des données sans serveur SQL complexe. J’ai implémenté deux endpoints : GET all et GET by ID, pour tester la récupération de données sans utiliser d'outils comme Postman. L’objectif était de comprendre le fonctionnement des méthodes HTTP, de structurer les routes REST, et d’exploiter le stockage local. J’ai rédigé une documentation technique en Markdown, précisant les headers, les structures de réponse et les paramètres. Ce projet m’a donné une base solide pour créer des services autonomes et portables .",
+    "image": "/images/projets/creation-d-une-api-restful-simple-avec-php-pdo-et-sqlite-2022.svg",
+    "tags": [
+      "PHP (PDO)",
+      "SQLite",
+      "Markdown"
+    ],
+    "category": "Personnel",
+    "year": 2022,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e0-projet-Norme-2022",
+    "slug": "application-web-multilingue-avec-codeigniter-3-2022",
+    "title": "Application web multilingue avec CodeIgniter 3 — 2022",
+    "shortDescription": "Après avoir constaté les limites de mon mini-framework personnel, j’ai lancé le développement d’une application web…",
+    "longDescription": "Après avoir constaté les limites de mon mini-framework personnel, j’ai lancé le développement d’une application web multilingue, en m’appuyant sur CodeIgniter 3 pour sa robustesse et sa structure MVC éprouvée. Ce projet permet de basculer dynamiquement entre plusieurs langues (français, anglais, etc.) via un système de traduction local, sans utiliser l’approche conventionnelle d’internationalisation (i18n). J’ai conçu une librairie personnalisée de gestion des langues, adaptée aux besoins du projet, en exploitant les fichiers natifs de CodeIgniter. L’interface utilisateur est construite avec Bootstrap, enrichie d’effets interactifs via jQuery, et les données sont organisées dans une base MariaDB. Ce projet m’a permis de mieux comprendre la modularité des frameworks matures, tout en affirmant ma capacité à adapter les outils à mes contraintes techniques .",
+    "image": "/images/projets/application-web-multilingue-avec-codeigniter-3-2022.svg",
+    "tags": [
+      "Bootstrap",
+      "jQuery",
+      "CodeIgniter 3",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2022,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e1-projet-Norme-2022",
+    "slug": "exploration-du-framework-bulma-et-mise-en-pratique-de-jquery-2022",
+    "title": "Exploration du framework Bulma et mise en pratique de jQuery — 2022",
+    "shortDescription": "Ce projet de formation continue consistait à explorer le framework CSS Bulma, en reproduisant différentes structures…",
+    "longDescription": "Ce projet de formation continue consistait à explorer le framework CSS Bulma, en reproduisant différentes structures d’interface : dashboard administrateur, page e-commerce, vitrine de services, etc. J’ai également mis en pratique des extraits de jQuery inspirés de https//www.w3schools.com pour dynamiser les interactions (modales, filtres, dropdowns…). Le but était de tester la modularité de Bulma tout en améliorant ma maîtrise de JavaScript côté client. Ce projet m’a permis de gagner en efficacité sur la création de maquettes responsives et fonctionnelles, réutilisables dans des cas réels .",
+    "image": "/images/projets/exploration-du-framework-bulma-et-mise-en-pratique-de-jquery-2022.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "jQuery",
+      "Bulma (v0.9.4)"
+    ],
+    "category": "Formation",
+    "year": 2022,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e2-projet-Norme-2022",
+    "slug": "ensemble-d-applications-web-avec-codeigniter-3-bulma-et-fichiers-json-2022",
+    "title": "Ensemble d’applications web avec CodeIgniter 3, Bulma et fichiers JSON — 2022",
+    "shortDescription": "Ce projet regroupe plusieurs applications web modulaires (blog, site e-com, forum, vitrine, tourisme, …) développées…",
+    "longDescription": "Ce projet regroupe plusieurs applications web modulaires (blog, site e-com, forum, vitrine, tourisme, …) développées avec le framework CodeIgniter 3 pour structurer la logique MVC. L’interface est stylisée avec Bulma pour garantir une cohérence visuelle et un affichage responsive. La gestion des contenus repose sur des fichiers JSON avec fonctionnalités de lecture (GET all, GET one) et création (POST) via AJAX. La base MariaDB s’appuie sur une structure relationnelle centrée sur les entités categories, posts, tags et post_tag. Ce projet m’a permis d’expérimenter une approche multi-modèles tout en renforçant la gestion des données et le rendu dynamique côté client..",
+    "image": "/images/projets/ensemble-d-applications-web-avec-codeigniter-3-bulma-et-fichiers-json-2022.svg",
+    "tags": [
+      "CodeIgniter 3",
+      "Bulma",
+      "jQuery",
+      "MariaDB",
+      "JSON"
+    ],
+    "category": "Personnel",
+    "year": 2022,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e3-projet-Norme-2022",
+    "slug": "exploration-du-framework-hugo-pour-sites-statiques-2022",
+    "title": "Exploration du framework Hugo pour sites statiques — 2022",
+    "shortDescription": "Ce projet avait pour objectif de découvrir le framework Hugo, reconnu pour sa rapidité et sa capacité à générer des…",
+    "longDescription": "Ce projet avait pour objectif de découvrir le framework Hugo, reconnu pour sa rapidité et sa capacité à générer des sites statiques ultra-performants. En exploitant le moteur Go intégré, j’ai mis en place une structure de contenu alimentée en Markdown, avec des templates réutilisables et un design en Bootstrap. Le serveur Hugo permettait un rendu instantané des pages lors de chaque sauvegarde, et j’ai pu explorer les performances de traitement de fichiers .md, notamment pour les blogs ou documentations. Ce projet m’a permis d’appréhender une approche minimaliste et rapide du développement web, tout en me familiarisant avec les systèmes de génération statique .",
+    "image": "/images/projets/exploration-du-framework-hugo-pour-sites-statiques-2022.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "GoLang (Hugo)"
+    ],
+    "category": "Formation",
+    "year": 2022,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e4-projet-Norme-2022",
+    "slug": "developpement-d-une-application-web-django-selon-w3schools-2022",
+    "title": "Développement d’une application web Django selon w3schools — 2022",
+    "shortDescription": "Basé sur le tutoriel w3schools, ce projet visait à construire une application web Django avec une base de données…",
+    "longDescription": "Basé sur le tutoriel w3schools, ce projet visait à construire une application web Django avec une base de données SQLite, un back-end en Python, et une interface stylisée en Bulma avec des effets dynamiques en jQuery. L’environnement Django m’a permis d’explorer la structure MVC (MTV), la création de modèles, la manipulation des routes et l’intégration des templates. Même si le projet s’est révélé plus exigeant techniquement, il m’a permis d’enrichir ma compréhension du développement Python web, des migrations, et des conventions backend modernes .",
+    "image": "/images/projets/developpement-d-une-application-web-django-selon-w3schools-2022.svg",
+    "tags": [
+      "HTML",
+      "CSS",
+      "jQuery",
+      "Bulma",
+      "Python",
+      "Django",
+      "SQLite"
+    ],
+    "category": "Personnel",
+    "year": 2022,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e5-projet-Norme-2022",
+    "slug": "generation-et-gestion-de-base-de-donnees-avec-dbforge-sous-codeigniter-3-2022",
+    "title": "Génération et gestion de base de données avec dbForge sous codeigniter 3 — 2022",
+    "shortDescription": "Ce projet consistait à développer une application sous CodeIgniter 3 capable de créer, modifier et organiser…",
+    "longDescription": "Ce projet consistait à développer une application sous CodeIgniter 3 capable de créer, modifier et organiser dynamiquement des bases de données et leurs tables. Grâce à l’outil dbForge, j’ai pu définir des règles de manipulation : ajout, suppression, renommage de tables ; insertion et modification de colonnes (fields), clés (keys) et attributs. L’objectif était d’intégrer un système d’administration souple, permettant à un utilisateur technique de structurer ses données sans avoir à intervenir manuellement dans phpMyAdmin. Ce projet m’a permis d’automatiser des opérations de modélisation tout en renforçant ma maîtrise des interactions entre CI3 et MariaDB .",
+    "image": "/images/projets/generation-et-gestion-de-base-de-donnees-avec-dbforge-sous-codeigniter-3-2022.svg",
+    "tags": [
+      "CodeIgniter 3",
+      "PHP 7",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2022,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e6-projet-Norme-2022",
+    "slug": "application-php-multi-bases-avec-mini-framework-personnalise-2022",
+    "title": "Application PHP multi-bases avec mini-framework personnalisé — 2022",
+    "shortDescription": "L’objectif de ce projet était de concevoir une application capable de gérer plusieurs bases de données simultanément, à…",
+    "longDescription": "L’objectif de ce projet était de concevoir une application capable de gérer plusieurs bases de données simultanément, à travers un mini-framework PHP conçu sur mesure. Cette architecture offre la flexibilité d’administrer différents espaces applicatifs isolés (de 3 à 5 bases ou plus), chacun avec ses propres connexions, schémas et règles métier. J’ai mis en place une gestion intelligente des identifiants et des fichiers de configuration, permettant de basculer facilement d’une base à une autre selon le contexte. Ce projet m’a permis d’explorer la segmentation des données, les principes de scalabilité en environnement PHP, et l’organisation de projets multi-clients .",
+    "image": "/images/projets/application-php-multi-bases-avec-mini-framework-personnalise-2022.svg",
+    "tags": [
+      "PHP 7",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2022,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e7-projet-Norme-2023",
+    "slug": "application-de-gestion-de-recettes-codeigniter-4-2023",
+    "title": "Application de gestion de recettes — CodeIgniter 4 — 2023",
+    "shortDescription": "Ce projet a pour but de développer une application de gestion de recettes culinaires, avec une interface simple et…",
+    "longDescription": "Ce projet a pour but de développer une application de gestion de recettes culinaires, avec une interface simple et intuitive permettant de créer, consulter, modifier et organiser des fiches de recettes. Inspiré d’un blog technique en français, j’ai structuré l’application selon le modèle MVC de CodeIgniter 4, avec des modèles de données centrés sur les ingrédients, étapes de préparation et catégories. La base de données MariaDB gère les contenus textuels et les relations entre les recettes. L’interface permet la navigation entre recettes, un affichage par catégorie, et une pagination claire pour la consultation. Ce projet m’a permis de consolider mes compétences en CodeIgniter 4 et de comprendre comment adapter une application métier à un public précis (amateur de cuisine ou gestion de contenu culinaire) .",
+    "image": "/images/projets/application-de-gestion-de-recettes-codeigniter-4-2023.svg",
+    "tags": [
+      "PHP 7",
+      "CodeIgniter 4",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2023,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e8-projet-Norme-2023",
+    "slug": "developpement-de-trois-applications-de-blog-avec-codeigniter-4-0-4-4-1-6-et-4-1",
+    "title": "Développement de trois applications de blog avec CodeIgniter 4.0.4, 4.1.6 et 4.1.9 — 2023",
+    "shortDescription": "Ce projet consistait à développer et comparer trois versions d’une application de blog en utilisant successivement…",
+    "longDescription": "Ce projet consistait à développer et comparer trois versions d’une application de blog en utilisant successivement CodeIgniter 4.0.4, 4.1.6 et 4.1.9. Chaque version a présenté des particularités techniques et des comportements différents selon la structure du framework, la compatibilité des helpers, et la documentation disponible. L’architecture reste centrée sur le modèle MVC, avec des fonctionnalités classiques : gestion de posts, catégories, filtres, recherche, etc. Ce projet m’a permis de mieux comprendre l’impact du versioning sur la stabilité, la flexibilité du code, et les performances, tout en consolidant mes pratiques d’installation, de routage et d’organisation des modules dans codeigniter 4 .",
+    "image": "/images/projets/developpement-de-trois-applications-de-blog-avec-codeigniter-4-0-4-4-1-6-et-4-1.svg",
+    "tags": [
+      "PHP 7.3",
+      "CodeIgniter 4",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2023,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-e9-projet-Norme-2023",
+    "slug": "application-de-gestion-de-cours-en-ligne-avec-codeigniter-4-5-2-2023",
+    "title": "Application de gestion de cours en ligne avec CodeIgniter 4.5.2 — 2023",
+    "shortDescription": "L’interface de backoffice permet aussi de gérer les modules, les utilisateurs, et les suivis. Ce projet m’a permis de…",
+    "longDescription": "L’interface de backoffice permet aussi de gérer les modules, les utilisateurs, et les suivis. Ce projet m’a permis de maîtriser les concepts de gestion de rôles, de facturation dynamique, et de création d’un parcours utilisateur adapté selon l’accès, tout en exploitant pleinement les nouveautés de codeigniter 4.5.2 . Ce projet propose une plateforme structurée de gestion de cours, intégrant deux profils principaux : - Utilisateurs gratuits accèdent uniquement à des cours publics attribués - Utilisateurs payants disposent de l’ensemble des contenus, avec factures PDF générées automatiquement Le backoffice permet à l’administrateur de gérer les modules, les accès, les inscriptions et les paiements. L’application repose sur CodeIgniter 4.5.2, qui offre une meilleure gestion des routes, des contrôleurs et des librairies modernes pour manipuler les fichiers PDF. Ce projet m’a permis de structurer une application évolutive à logique de rôles, orientée services numériques avec automatisation des processus .",
+    "image": "/images/projets/application-de-gestion-de-cours-en-ligne-avec-codeigniter-4-5-2-2023.svg",
+    "tags": [
+      "PHP 8.2",
+      "CodeIgniter 4.5.2",
+      "MariaDB"
+    ],
+    "category": "Personnel",
+    "year": 2023,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-f0-projet-Norme-2023",
+    "slug": "exploration-de-vue-js-2-a-partir-des-tutoriels-w3schools-grafikart-2023",
+    "title": "Exploration de Vue.js 2 à partir des tutoriels W3Schools & Grafikart — 2023",
+    "shortDescription": "Ce projet a consisté à découvrir et mettre en pratique les fondamentaux de Vue.js 2, en combinant librement les…",
+    "longDescription": "Ce projet a consisté à découvrir et mettre en pratique les fondamentaux de Vue.js 2, en combinant librement les approches des tutoriels proposés par W3Schools et Grafikart. J’ai conçu des composants simples, utilisé des directives (v-bind, v-model, etc.), et intégré le tout dans une interface stylisée avec Bulma. L’objectif était d’adapter les exemples à ma propre logique, en simplifiant l’affichage dynamique de données et les interactions DOM. Ce projet m’a permis de comprendre la réactivité, le templating declaratif, et la modularité des composants Vue, tout en découvrant la philosophie MVVM embarquée dans Vue.js .",
+    "image": "/images/projets/exploration-de-vue-js-2-a-partir-des-tutoriels-w3schools-grafikart-2023.svg",
+    "tags": [
+      "Vue.js 2 (via CDN)",
+      "Bulma"
+    ],
+    "category": "Formation",
+    "year": 2023,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-f1-projet-Norme-2024",
+    "slug": "lecteur-markdown-avec-marked-js-highlight-js-et-gestion-json-2024",
+    "title": "Lecteur Markdown avec marked.js, highlight.js et gestion JSON — 2024",
+    "shortDescription": "Ce projet propose une interface web capable de lire et afficher des fichiers Markdown, en les interprétant via la…",
+    "longDescription": "Ce projet propose une interface web capable de lire et afficher des fichiers Markdown, en les interprétant via la librairie marked.js et en y ajoutant une coloration syntaxique avec highlight.js . Les données sont organisées via JSON, récupérées avec Axios ou jQuery, puis affichées dynamiquement dans une interface responsive conçue avec Bulma. Une touche créative supplémentaire : j’ai intégré le soutien d’une IA (Copilot) pour enrichir les choix techniques et la logique fonctionnelle, ce qui a donné naissance à une application vivante, utile pour explorer des documentations ou articles codés en .md .",
+    "image": "/images/projets/lecteur-markdown-avec-marked-js-highlight-js-et-gestion-json-2024.svg",
+    "tags": [
+      "marked.js",
+      "highlight.js",
+      "axios",
+      "jQuery",
+      "Markdown",
+      "Bulma"
+    ],
+    "category": "Personnel",
+    "year": 2024,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-f2-projet-Norme-2024",
+    "slug": "application-web-de-documentation-par-categories-et-projets-sous-codeigniter-3-20",
+    "title": "Application web de documentation par catégories et projets sous CodeIgniter 3 — 2024",
+    "shortDescription": "Cette application permet d’afficher des fichiers de documentation technique répartis par catégorie et par projet,…",
+    "longDescription": "Cette application permet d’afficher des fichiers de documentation technique répartis par catégorie et par projet, directement depuis des fichiers .txt placés dans des dossiers organisés. Le système repose sur un moteur simple conçu avec CodeIgniter 3, capable de naviguer entre les pages suivantes/précédentes, d’afficher les contenus au bon format et de proposer un accès hiérarchisé aux documents. L’interface est stylisée avec Bulma pour la clarté visuelle, et les interactions sont dynamisées par jQuery. Ce projet démontre qu’il est possible de structurer efficacement des documentations techniques, sans base de données, avec une logique simple mais scalable .",
+    "image": "/images/projets/application-web-de-documentation-par-categories-et-projets-sous-codeigniter-3-20.svg",
+    "tags": [
+      "PHP (CI3)",
+      "Bulma",
+      "jQuery"
+    ],
+    "category": "Personnel",
+    "year": 2024,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-f3-projet-Norme-2024",
+    "slug": "application-statique-de-blog-avec-pagination-sans-serveur-2024",
+    "title": "Application statique de blog avec pagination (sans serveur) — 2024",
+    "shortDescription": "Ce projet propose un blog statique qui récupère les données d’un faux backend via l’API…",
+    "longDescription": "Ce projet propose un blog statique qui récupère les données d’un faux backend via l’API https://jsonplaceholder.typicode.com/posts, affichées avec une pagination côté client. Grâce à Axios et jQuery, l’application peut charger les articles par lot, gérer les pages suivantes/précédentes, et simuler un comportement interactif sans aucun serveur local (même sans live-server). Le design Bulma assure un affichage responsive et propre. Ce projet montre qu’on peut créer une expérience blog réaliste et fluide entièrement en front-end, en maîtrisant les appels réseau et les rendus dynamiques .",
+    "image": "/images/projets/application-statique-de-blog-avec-pagination-sans-serveur-2024.svg",
+    "tags": [
+      "jQuery",
+      "Axios",
+      "Bulma"
+    ],
+    "category": "Personnel",
+    "year": 2024,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-f4-projet-Norme-2025",
+    "slug": "application-de-gestion-de-rendez-vous-avec-laravel-8-2025",
+    "title": "Application de gestion de rendez-vous avec Laravel 8 — 2025",
+    "shortDescription": "Ce projet avait pour objectif de me familiariser avec le framework Laravel, en construisant une application de gestion…",
+    "longDescription": "Ce projet avait pour objectif de me familiariser avec le framework Laravel, en construisant une application de gestion de rendez-vous structurée autour d’un back-office intuitif. J’ai appris à installer, configurer et développer des routes, des contrôleurs, des modèles Eloquent, et à intégrer les migrations de base de données. L’interface permet de créer, consulter, modifier et annuler des rendez-vous, avec une logique de rôles (utilisateur/client/admin) pour l’accès aux pages. Ce projet m’a permis de saisir les atouts de Laravel : artisan, ORM Eloquent, Blade, et une architecture puissante pour les applications métier .",
+    "image": "/images/projets/application-de-gestion-de-rendez-vous-avec-laravel-8-2025.svg",
+    "tags": [
+      "Bulma",
+      "Laravel 8",
+      "PHP 8.2",
+      "MariaDB"
+    ],
+    "category": "Formation",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-f5-projet-Norme-2025",
+    "slug": "apprentissage-d-odoo-18-a-travers-le-module-real-estate-aaoi-anosivavaka",
+    "title": "Apprentissage d’Odoo 18 à travers le module Real Estate — AAOI, Anosivavaka",
+    "shortDescription": "Ce projet consistait à découvrir le framework Odoo, en m’appuyant sur le module Real Estate comme base pour comprendre…",
+    "longDescription": "Ce projet consistait à découvrir le framework Odoo, en m’appuyant sur le module Real Estate comme base pour comprendre la création de modules personnalisés. J’ai appris à installer Odoo 18, à configurer l’environnement avec PostgreSQL, et à intervenir sur les éléments clés d’un module : modèles, vues, actions, menus, contrôleurs. J’ai intégré des logiques métier dans l’environnement Odoo pour mieux structurer des solutions ERP. Ce projet m’a permis de comprendre l’architecture technique d’Odoo et de renforcer mes compétences en développement Python orienté entreprise .",
+    "image": "/images/projets/apprentissage-d-odoo-18-a-travers-le-module-real-estate-aaoi-anosivavaka.svg",
+    "tags": [
+      "Python",
+      "Odoo 18",
+      "PostgreSQL"
+    ],
+    "category": "Formation",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-f6-projet-Norme-2025",
+    "slug": "decouverte-de-symfony-7-application-technique-basee-sur-un-manifeste-aaoi-anosiv",
+    "title": "Découverte de Symfony 7 — Application technique basée sur un manifeste — AAOI, Anosivavaka",
+    "shortDescription": "Ce projet marque une entrée méthodique dans le framework Symfony, avec un apprentissage structuré autour du manifeste…",
+    "longDescription": "Ce projet marque une entrée méthodique dans le framework Symfony, avec un apprentissage structuré autour du manifeste partagé sur only-dev.free.nf . J’ai expérimenté l’installation, la configuration et les premières étapes de développement d’un back-end modulaire, basé sur des entités métiers en PostgreSQL. Ce travail m’a permis d’appréhender la console Symfony, le système de routing, l’architecture MVC étendue, et les fonctionnalités comme Doctrine ORM. L’objectif était de construire une base technique pour des projets professionnels solides. Ce projet représente un point de bascule dans mon parcours PHP vers des solutions plus matures et scalables .",
+    "image": "/images/projets/decouverte-de-symfony-7-application-technique-basee-sur-un-manifeste-aaoi-anosiv.svg",
+    "tags": [
+      "PHP 8.2",
+      "Symfony 7",
+      "PostgreSQL"
+    ],
+    "category": "Formation",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-f7-projet-Norme-2025",
+    "slug": "developpement-fullstack-assiste-par-ia-du-projet-maintso-vola-louna-agnecy-2025",
+    "title": "Développement FullStack assisté par IA du projet Maintso Vola — Louna Agnecy — 2025",
+    "shortDescription": "Le projet Maintso Vola vise à créer une plateforme agritech qui connecte les investisseurs, techniciens, agriculteurs…",
+    "longDescription": "Le projet Maintso Vola vise à créer une plateforme agritech qui connecte les investisseurs, techniciens, agriculteurs et administrateurs dans une logique d’investissement intelligent et piloté. Le développement, assisté par une IA de soutien comme Copilot, suit une architecture FullStack moderne où le front-end est construit avec React/Vite, enrichi par la librairie UI Shadcn et les styles modulaires TailwindCSS. Le back-end est géré par Supabase, avec une base de données évolutive et une gestion d'authentification intégrée. Ce projet m’a permis d’intégrer une logique de rôles (multi-profil), de travailler en environnement serverless et d’optimiser le UX/UI pour une application métier complexe à partir d’une base simple. C’est un bel exemple de montée en puissance par couches fonctionnelles et d’approche agile assistée .",
+    "image": "/images/projets/developpement-fullstack-assiste-par-ia-du-projet-maintso-vola-louna-agnecy-2025.svg",
+    "tags": [
+      "React/Vite",
+      "TS/TSX",
+      "Shadcn/Tailwind",
+      "Supabase"
+    ],
+    "category": "Pro",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": true
+  },
+  {
+    "id": "mon-f8-projet-Norme-2025",
+    "slug": "developpement-d-une-api-rest-avec-node-js-selon-un-standard-d-apprentissage-2025",
+    "title": "Développement d’une API REST avec Node.js selon un standard d’apprentissage — 2025",
+    "shortDescription": "Ce projet vise à construire une API REST en Node.js avec Express, dans une logique de formation appliquée. En suivant…",
+    "longDescription": "Ce projet vise à construire une API REST en Node.js avec Express, dans une logique de formation appliquée. En suivant les bonnes pratiques présentées dans le manifeste standard only-dev.free.nf, j’ai appris à structurer une application avec des routes, des contrôleurs, un accès aux données PostgreSQL, et une gestion des requêtes HTTP conforme aux standards REST. Le projet m’a permis de comprendre les bases de l’environnement Node.js, la configuration d’un serveur léger, l’interaction asynchrone avec une base PostgreSQL, et la structuration de l’application dans une optique modulaire. Cette réalisation me donne une base stable pour des futures API métiers ou microservices.",
+    "image": "/images/projets/developpement-d-une-api-rest-avec-node-js-selon-un-standard-d-apprentissage-2025.svg",
+    "tags": [
+      "Express.js",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "category": "Formation",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-f9-projet-Norme-2025",
+    "slug": "application-reactjsdev-personnalise-assiste-par-ia-projet-en-cours-2025",
+    "title": "Application ReactJsDev personnalisé assisté par IA — Projet en cours— 2025",
+    "shortDescription": "Ce projet en cours de développement consiste à construire une base personnalisée de travail sous ReactJS, assistée par…",
+    "longDescription": "Ce projet en cours de développement consiste à construire une base personnalisée de travail sous ReactJS, assistée par une IA (type Copilot) pour accélérer la logique de développement. L’environnement repose sur ViteJS pour un démarrage rapide et une compilation ultra-performante, BiomeJS pour la gestion automatisée du formatage, des erreurs et des conventions de style, et Bulma pour la construction d’une interface élégante et responsive. Ce projet vise à structurer un boilerplate front-end évolutif, adapté aux besoins du développeur solo, avec une logique de composants bien organisée et des outils modernes pour le linting, la documentation et l’intelligence artificielle embarquée. C’est une base technique conçue pour servir à des développements rapides, testables et scalables .",
+    "image": "/images/projets/application-reactjsdev-personnalise-assiste-par-ia-projet-en-cours-2025.svg",
+    "tags": [
+      "ReactJS",
+      "ViteJS",
+      "BiomeJS",
+      "Bulma"
+    ],
+    "category": "Pro",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-g0-projet-Norme-2025",
+    "slug": "application-portfolio-interactive-2025",
+    "title": "Application portfolio interactive — 2025",
+    "shortDescription": "Ce projet consiste à créer une application portfolio dynamique, capable de présenter l’ensemble de mes projets sous…",
+    "longDescription": "Ce projet consiste à créer une application portfolio dynamique, capable de présenter l’ensemble de mes projets sous forme interactive. Les données sont formatées en JSON, récupérées avec Axios ou via des appels AJAX en jQuery, puis affichées avec des composants visuels stylés grâce à TailwindCss. L’application tourne avec un serveur local allégé (live-server), rendant son déploiement ultra rapide pour les démonstrations. Ce projet m’a permis de valoriser mes réalisations dans une interface propre, portable et intuitive, tout en renforçant mes compétences en accès aux données côté client et en gestion de contenu structuré .",
+    "image": "/images/projets/application-portfolio-interactive-2025.svg",
+    "tags": [
+      "JSON",
+      "Axios",
+      "jQuery",
+      "TailwindCss"
+    ],
+    "category": "Personnel",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-g1-projet-Norme-2025",
+    "slug": "formation-erp-odoo-arkup-academy-ocean-indien-mai-2025",
+    "title": "Formation ERP Odoo — Arkup Academy Océan Indien — Mai 2025",
+    "shortDescription": "Conception et personnalisation de modules Odoo 18, expertise approfondie en PostgreSQL 17. Encadré par des spécialistes…",
+    "longDescription": "Conception et personnalisation de modules Odoo 18, expertise approfondie en PostgreSQL 17. Encadré par des spécialistes ERP (Mr Sandratra et Mr Brice, Etech Consulting).",
+    "image": "/images/projets/formation-erp-odoo-arkup-academy-ocean-indien-mai-2025.svg",
+    "tags": [
+      "Odoo 18",
+      "PostgreSQL 17"
+    ],
+    "category": "Formation",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": true
+  },
+  {
+    "id": "mon-g3-projet-Norme-2025",
+    "slug": "responsable-plateforme-web-formateur-nov-2025-a-jan-2026",
+    "title": "Responsable plateforme web & formateur — Nov 2025 à Jan 2026",
+    "shortDescription": "Maintenance et relooking des sites web NosyLand (décembre 2025) et Sparoquemaure (janvier 2026). Gestion de plateforme…",
+    "longDescription": "Maintenance et relooking des sites web NosyLand (décembre 2025) et Sparoquemaure (janvier 2026). Gestion de plateforme web et formation locale.",
+    "image": "/images/projets/responsable-plateforme-web-formateur-nov-2025-a-jan-2026.svg",
+    "tags": [
+      "WordPress"
+    ],
+    "category": "Pro",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-g4-projet-Norme-2025",
+    "slug": "formation-flutter-orange-digital-center-novembre-2025",
+    "title": "Formation Flutter — Orange Digital Center — Novembre 2025",
+    "shortDescription": "Formation centrée sur la création d’applications compatibles Android et iOS. Approfondissement du concept 'Tout est un…",
+    "longDescription": "Formation centrée sur la création d’applications compatibles Android et iOS. Approfondissement du concept 'Tout est un Widget' pour concevoir des interfaces modernes et dynamiques. Encadré par Mr Jonathan.",
+    "image": "/images/projets/formation-flutter-orange-digital-center-novembre-2025.svg",
+    "tags": [
+      "Flutter"
+    ],
+    "category": "Formation",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": true
+  },
+  {
+    "id": "mon-g5-projet-Norme-2025",
+    "slug": "devfest-hackathon-antsirabe-octobre-2025",
+    "title": "DevFest Hackathon – Antsirabe — Octobre 2025",
+    "shortDescription": "Élaboration d’un système intelligent de gestion des présences et détection d’intrusions par reconnaissance faciale.…",
+    "longDescription": "Élaboration d’un système intelligent de gestion des présences et détection d’intrusions par reconnaissance faciale. Backend en Flask, base de données PostgreSQL, frontend en Bootstrap.",
+    "image": "/images/projets/devfest-hackathon-antsirabe-octobre-2025.svg",
+    "tags": [
+      "Flask (Python)",
+      "PostgreSQL",
+      "Bootstrap",
+      "face_recognition"
+    ],
+    "category": "Hackathon",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": true
+  },
+  {
+    "id": "mon-g6-projet-Norme-2025",
+    "slug": "devfest-hackathon-nexta-ecole-42-decembre-2025",
+    "title": "DevFest Hackathon – NextA & École 42 — Décembre 2025",
+    "shortDescription": "Projet IA Détecteur de Deepfakes visant à renforcer la sécurité en ligne et combattre la désinformation. Frontend…",
+    "longDescription": "Projet IA Détecteur de Deepfakes visant à renforcer la sécurité en ligne et combattre la désinformation. Frontend mobile développé en Flutter, Backend en Django avec intégration d’IA pour le traitement audio, image et vidéo.",
+    "image": "/images/projets/devfest-hackathon-nexta-ecole-42-decembre-2025.svg",
+    "tags": [
+      "Flutter",
+      "Django (Python)",
+      "IA Deepfake"
+    ],
+    "category": "Hackathon",
+    "year": 2025,
+    "github": null,
+    "demo": null,
+    "featured": true
+  },
+  {
+    "id": "mon-g7-projet-Norme-2026",
+    "slug": "documentation-technique-mars-2026",
+    "title": "Documentation technique — Mars 2026",
+    "shortDescription": "Création d’une documentation technique affichée en temps réel via live-server et interprétée avec la librairie…",
+    "longDescription": "Création d’une documentation technique affichée en temps réel via live-server et interprétée avec la librairie marked.js et jQuery. Objectif : tester la génération et le rendu de fichiers Markdown dans une interface simple et portable.",
+    "image": "/images/projets/documentation-technique-mars-2026.svg",
+    "tags": [
+      "live-server",
+      "marked.js et jQuery"
+    ],
+    "category": "Personnel",
+    "year": 2026,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-g8-projet-Norme-2026",
+    "slug": "documentation-technique-avril-2026",
+    "title": "Documentation technique — Avril 2026",
+    "shortDescription": "Expérimentation de la librairie markdown-it et jQuery pour parser et afficher des fichiers Markdown. Utilisation de…",
+    "longDescription": "Expérimentation de la librairie markdown-it et jQuery pour parser et afficher des fichiers Markdown. Utilisation de live-server pour un rendu immédiat et comparaison avec marked.js afin d’évaluer la flexibilité et la compatibilité des deux solutions.",
+    "image": "/images/projets/documentation-technique-avril-2026.svg",
+    "tags": [
+      "live-server",
+      "markdown-it et jQuery"
+    ],
+    "category": "Personnel",
+    "year": 2026,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-g9-projet-Norme-2026",
+    "slug": "hackathon-symposium-cybersecurite-madagascar-juin-2026",
+    "title": "Hackathon – Symposium Cybersécurité Madagascar — Juin 2026",
+    "shortDescription": "Projet Short Fire Dashboard pour la détection automatique de la déforestation à partir d'images satellitaires et de…",
+    "longDescription": "Projet Short Fire Dashboard pour la détection automatique de la déforestation à partir d'images satellitaires et de capteurs IoT géolocalisés. Exploitation du modèle GPT-5-nano de l’IA Mammouth pour la vision par ordinateur. Back End en FastAPI avec fichiers JSON comme base de données, Front End en Bulma/jQuery/Axios.",
+    "image": "/images/projets/hackathon-symposium-cybersecurite-madagascar-juin-2026.svg",
+    "tags": [
+      "FastAPI",
+      "Bulma",
+      "jQuery",
+      "Axios",
+      "IA Mammouth GPT-5-nano"
+    ],
+    "category": "Hackathon",
+    "year": 2026,
+    "github": null,
+    "demo": null,
+    "featured": true
+  },
+  {
+    "id": "mon-h0-projet-Norme-2026",
+    "slug": "documentation-technique-juillet-2026",
+    "title": "Documentation technique — Juillet 2026",
+    "shortDescription": "Mise en place d’un site statique de documentation avec mkdocs. Organisation des fichiers Markdown en sections,…",
+    "longDescription": "Mise en place d’un site statique de documentation avec mkdocs. Organisation des fichiers Markdown en sections, configuration via YAML, et déploiement rapide pour une documentation technique professionnelle et structurée.",
+    "image": "/images/projets/documentation-technique-juillet-2026.svg",
+    "tags": [
+      "mkdocs"
+    ],
+    "category": "Personnel",
+    "year": 2026,
+    "github": null,
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-i1-projet-Norme-2026",
+    "slug": "asce-territoires-site-vitrine",
+    "title": "ASCE Territoires — Site Vitrine",
+    "shortDescription": "Site vitrine institutionnel pour ASCE Territoires.",
+    "longDescription": "Conception et développement d'un site vitrine institutionnel réactif pour ASCE Territoires. L'interface est stylisée avec Tailwind CSS en version compilée pour une mise en page fluide et légère, tandis que jQuery et Axios assurent le dynamisme des interactions utilisateur, l'injection asynchrone de données et la gestion fluide des requêtes HTTP sans rechargement de page.",
+    "tags": ["jQuery", "Axios", "TailwindCss"],
+    "category": "Personnel",
+    "year": 2026,
+    "github": "https://github.com/Mijoro603/asce-territoires"
+  },
+  {
+    "id": "mon-i4-projet-Norme-2026",
+    "slug": "portfolio-henri",
+    "title": "Data Insights Analyst",
+    "shortDescription": "Portfolio professionnel présentant des services d'analyse de données : analyse des sentiments, classification d'emails et reporting automatisé.",
+    "longDescription": "Portfolio professionnel pour Henri, Data Insights Analyst. Le site présente une offre de services autour de l'analyse de données : analyse des sentiments, classification automatique des e-mails, et génération de comptes rendus hebdomadaires automatisés via Google Apps Script. L'application est construite avec React (runtime inline) et s'appuie sur jQuery et Axios pour les interactions réseau. Le branding repose sur un thème bleu (#2446E8) et un logo Data Miharisoa. Objectif : transformer les signaux bruts en informations exploitables sous forme de tableau de bord unifié.",
+    "image": "/images/projets/portfolio-henri.svg",
+    "tags": ["React", "jQuery", "Axios", "Google Apps Script", "Google Sheets"],
+    "category": "Personnel",
+    "year": 2026,
+    "github": "https://github.com/Mijoro603/portfolio-henri",
+    "demo": null,
+    "featured": false
+  },
+  {
+    "id": "mon-i0-projet-Norme-2026",
+    "slug": "vantana-dev-site-e-commerce",
+    "title": "Vantana Dev — Site E-commerce",
+    "shortDescription": "Site e-commerce moderne en cours de développement.",
+    "longDescription": "Conception et développement d'une plateforme e-commerce moderne avec Hono, Postgresql et React. Le projet repose sur une architecture modulaire structurée autour d'un cahier des charges fonctionnel précis, intégrant la gestion du catalogue produits, le filtrage dynamique, le panier d'achat interactif et une base de données relationnelle PostgreSQL.",
+    "tags": ["Hono", "Postgresql", "React"],
+    "category": "Pro",
+    "year": 2026,
+    "github": "https://github.com/Mijoro603/vantana-dev"
+  },
+  {
+    "id": "mon-i2-projet-Norme-2025",
+    "slug": "learn-projet-react-boutique-en-ligne",
+    "title": "Boutique en ligne — Apprentissage React",
+    "shortDescription": "Boutique en ligne construite pour apprendre React.",
+    "longDescription": "Application web de boutique en ligne réalisée par la pratique avec React et Vite. Ce projet met en œuvre la décomposition en composants réutilisables, la gestion d'état complexe via useState, useEffect et useReducer, le filtrage par catégories, la persistance du panier dans le localStorage ainsi que des tests unitaires et d'intégration.",
+    "tags": ["React"],
+    "category": "Personnel",
+    "year": 2025,
+    "github": "https://github.com/Mijoro603/learn-projet-react"
+  },
+  {
+    "id": "mon-i3-projet-Norme-2026",
+    "slug": "portfolio-zo-rojo-nextjs",
+    "title": "Portfolio Zo Rojo — Next.js",
+    "shortDescription": "Portfolio personnel construit avec Next.js 15, CSS Modules et déployé sur Vercel.",
+    "longDescription": "Développement et mise en production d'un portfolio complet avec Next.js (App Router) et CSS Modules. L'application combine Server Components et Client Components, génère statiquement les pages de détail des projets (SSG via generateStaticParams), optimise le référencement naturel (SEO) et les médias (next/image, next/font), et intègre un formulaire de contact sécurisé par Server Action connecté à un webhook Google Apps Script pour l'enregistrement des leads dans Google Sheets.",
+    "tags": ["Next.js", "React", "CSS Modules", "Vercel", "Google Apps Script"],
+    "category": "Personnel",
+    "year": 2026,
+    "github": "https://github.com/Mijoro603/zo-rojo",
+    "featured": true
+  }
+]
