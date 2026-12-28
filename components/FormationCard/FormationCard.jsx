@@ -14,7 +14,7 @@ export default function FormationCard({ formation }) {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
           className={styles.image}
           placeholder="blur"
-          blurDataURL="data:image/svg+xml;base64,..."
+          blurDataURL="data:image/png;base64,..."
         />
       </div>
       <div className={styles.content}>
