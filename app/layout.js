@@ -17,6 +17,7 @@ const poppins = Poppins({
 })
 
 export const metadata = {
+  metadataBase: new URL('https://zo-rojo.vercel.app'),
   title: {
     default: 'Portfolio de Zo Rojo',
     template: '%s | Portfolio de Zo Rojo',
