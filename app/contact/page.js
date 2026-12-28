@@ -1,5 +1,12 @@
+import dynamic from 'next/dynamic'
 import styles from './page.module.css'
-import ContactForm from '@/components/ContactForm/ContactForm'
+
+const ContactForm = dynamic(
+  () => import('@/components/ContactForm/ContactForm'),
+  {
+    loading: () => <p>Chargement du formulaire...</p>,
+  }
+)
 
 export const metadata = {
   title: 'Contact',
