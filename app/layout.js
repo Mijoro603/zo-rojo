@@ -19,10 +19,12 @@ const poppins = Poppins({
 export const metadata = {
   metadataBase: new URL('https://zo-rojo.vercel.app'),
   title: {
-    default: 'Portfolio de Zo Rojo',
-    template: '%s | Portfolio de Zo Rojo',
+    default: 'Portfolio Zo Rojo — WEBMASTER & TECH Architect',
+    template: '%s | Portfolio Zo Rojo',
   },
-  description: 'Développeur web passionné par React et Next.js',
+  description:
+    "Portfolio de Zo Rojo, WEBMASTER & TECH Architect à Madagascar. "
+    + "Développement web, IA, automatisation, bases de données.",
 }
 
 export default function RootLayout({ children }) {
