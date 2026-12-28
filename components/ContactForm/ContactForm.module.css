@@ -33,6 +33,11 @@
     border-color: #667eea;
 }
 
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+  color: #767676;   /* ✅ contraste 4.54:1 — conforme WCAG AA */
+}
+
 .submitBtn {
     width: 100%;
     padding: 1rem;
@@ -69,7 +74,7 @@
   display: block;
   margin-top: 0.25rem;
   font-size: 0.8rem;
-  color: #888;
+  color: #666;   /* ✅ au lieu de #888 — passe de 3.5:1 à 5.7:1 */
 }
 
 .errorMessage {
