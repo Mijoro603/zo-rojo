@@ -105,7 +105,7 @@ export default function ContactForm() {
           id="message"
           name="message"
           rows="5"
-          placeholder="Décris ton projet ou ta question..."
+          placeholder="Décris ton projet ou ta question... et n'oublie pas de mentionner ton pays si possible"
           value={formData.message}
           onChange={handleChange}
           required
