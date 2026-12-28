@@ -3,13 +3,26 @@ import styles from './page.module.css'
 import ProjectCard from '@/components/ProjectCard/ProjectCard'
 import {
   getProjectsByCategory,
-  getProjectCategories,
+  getFilterableProjectCategories,
 } from '@/lib/data'
 
-export const metadata = {
+/* export const metadata = {
   title: 'Mes Projets',
   description:
     "Découvrez les projets sur lesquels j'ai travaillé : applications web, API, outils.",
+} */
+
+export async function generateMetadata({ searchParams }) {
+  const { category = 'all' } = await searchParams
+  const title =
+    category === 'all'
+      ? 'Mes Projets'
+      : `Mes Projets — ${CATEGORY_LABELS[category] || category}`
+
+  return {
+    title,
+    description: `Découvrez les projets ${category === 'all' ? '' : `de catégorie ${category} `}sur lesquels j'ai travaillé.`,
+  }
 }
 
 // Mapping catégorie → label d'affichage (plus lisible que la valeur brute)
@@ -25,7 +38,8 @@ export default async function Projects({ searchParams }) {
   // Next.js 16 : searchParams est une Promise
   const { category = 'all' } = await searchParams
 
-  const categories = getProjectCategories()          // ['Pro', 'Hackathon', ...]
+  // const categories = getProjectCategories()          // ['Pro', 'Hackathon', ...]
+  const categories = getFilterableProjectCategories()
   const projects = getProjectsByCategory(category)   // triés année DESC
 
   // Nombre total de projets (pour le compteur du filtre "Tous")
