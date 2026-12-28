@@ -1,0 +1,17 @@
+# Portfolio de Zo Rojo
+
+> Développeur web full-stack spécialisé en React, Next.js et Node.js.
+
+## Pages principales
+
+- [Accueil](https://zo-rojo.vercel.app/): Présentation et projets mis en avant
+- [Projets](https://zo-rojo.vercel.app/projets): Liste des projets avec descriptions
+- [Formations](https://zo-rojo.vercel.app/formation): Parcours diplômants OpenClassrooms
+- [À propos](https://zo-rojo.vercel.app/a-propos): Bio et compétences
+- [Contact](https://zo-rojo.vercel.app/contact): Formulaire de contact
+
+## Projets
+
+- [TaskFlow](https://zo-rojo.vercel.app/projets/taskflow-app): Gestionnaire de tâches
+- [WeatherNow](https://zo-rojo.vercel.app/projets/weather-now): Application météo
+- [RecipeBox](https://zo-rojo.vercel.app/projets/recipe-box): Livre de recettes
