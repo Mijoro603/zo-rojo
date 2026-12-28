@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1976D2"/>
-      <stop offset="100%" stop-color="#364AB0"/>
-    </linearGradient>
+    <pattern id="pat" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="24" stroke="white" stroke-width="1" stroke-opacity="0.08"/>
+    </pattern>
   </defs>
-  <rect width="800" height="500" fill="url(#g)"/>
+  <rect width="800" height="500" fill="#1976D2"/>
+  <rect width="800" height="500" fill="url(#pat)"/>
   <text x="400" y="220" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="700" fill="white" text-anchor="middle">Application PHP multi-bases avec</text>
   <text x="400" y="268" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="700" fill="white" text-anchor="middle">mini-framework personnalisé —</text>
   <text x="400" y="430" font-family="system-ui,-apple-system,sans-serif" font-size="18" fill="white" opacity="0.85" text-anchor="middle" letter-spacing="2">PERSONNEL · 2022</text>
