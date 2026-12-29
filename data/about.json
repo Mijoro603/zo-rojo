@@ -1,8 +1,9 @@
 {
   "nomComplet": "RAKOTOMANANA Zosalama Rojoniaina",
-  "nom": "Portfolio Rojo",
+  "nom": "Zo Rojo Portfolio",
   "poste": "WEBMASTER & TECH Architect",
   "secteur": "Technologies de l'information",
+  "photo": "/images/photo-zo-rojo.webp",
   "localisation": {
     "ville": "Antananarivo",
     "région": "Analamanga",
@@ -55,7 +56,7 @@
     },
     {
       "poste": "Développeur web FullStack assisté par IA",
-      "organisation": "à Betsizaraina Avaradrano Madagascar",
+      "organisation": "à Betsizaraina Avaradrano Madagascar – 02 Juin 2025 - 01 Juillet 2025",
       "missions": [
         "Développement d'une application web métier nommée MAINTSO VOLA",
         "Front-end : React/Vite, TypeScript/TSX, Shadcn, TailwindCSS",
@@ -64,7 +65,7 @@
     },
     {
       "poste": "Formation chez Arkup Academy Océan Indien",
-      "organisation": "à Anosivavaka Antananarivo Madagascar",
+      "organisation": "à Anosivavaka Antananarivo Madagascar – 14 Mai 2025 - 30 Mai 2025",
       "missions": [
         "Apprentissage des principes de développement sous ERP",
         "Création et personnalisation de modules ODOO 18",
@@ -73,7 +74,7 @@
     },
     {
       "poste": "Responsable informatique",
-      "organisation": "à 67 ha Antananarivo Madagascar",
+      "organisation": "à 67 ha Antananarivo Madagascar – 15 Mars 2018 - 25 Avril 2025",
       "missions": [
         "Administration de datacenters et supervision réseau (CISCO)",
         "Optimisation de l’infrastructure numérique de l’entreprise",
