@@ -1,4 +1,5 @@
 import styles from './page.module.css'
+import Image from 'next/image'
 import Accordion from '@/components/Accordion/Accordion'
 import { getAbout, getLocalisation } from '@/lib/data'
 
@@ -16,13 +17,34 @@ export default function About() {
     <div className="container">
       {/* ─── Hero ───────────────────────────────────── */}
       <header className={styles.hero}>
-        <h1 className={styles.name}>{about.nomComplet}</h1>
+        <div className={styles.heroTop}>
+          {about.photo && (
+            <Image
+              src={about.photo}
+              alt={about.nomComplet}
+              className={styles.photo}
+              width={120}
+              height={120}
+            />
+          )}
+          <div>
+            <h1 className={styles.name}>{about.nomComplet}</h1>
+          </div>
+        </div>
         <p className={styles.subtitle}>
           {about.nom} · {about.poste}
         </p>
         <p className={styles.location}>
           {localisation.ville} · {localisation.region} · {localisation.pays}
         </p>
+
+        <a
+          href="/CV_Zo_Rojo.pdf"
+          download="CV_Zo_Rojo.pdf"
+          className={styles.cvButton}
+        >
+          Télécharger mon CV
+        </a>
       </header>
 
       {/* ─── Profil ─────────────────────────────────── */}
@@ -41,7 +63,7 @@ export default function About() {
 
       {/* ─── Formation ──────────────────────────────── */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Formation</h2>
+        <h2 className={styles.sectionTitle}>Formation académique</h2>
         <p className={styles.formation}>{about.formation}</p>
       </section>
 

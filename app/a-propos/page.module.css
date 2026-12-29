@@ -140,6 +140,45 @@
   line-height: 1.4;
 }
 
+.heroTop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .heroTop {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+.photo {
+  border-radius: 50%;
+  object-fit: cover
+}
+
+.cvButton {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.875rem 2rem;
+  background: #364AB0;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cvButton:hover {
+  background: #2a3a8c;
+  transform: translateY(-2px);
+}
+
 /* ─── Responsive ────────────────────────────────────────── */
 @media (max-width: 768px) {
   .hero {
